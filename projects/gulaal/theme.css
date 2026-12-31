@@ -1,0 +1,4 @@
+/* ── Gulaal theme ─────────────────────────────────────────
+   Loaded after assets/css/case-study.css. The page keeps the template's
+   colours; only the scroll bar takes Gulaal's: terracotta on sand. */
+.cs-gulaal { --cs-bar-thumb: #b0502f; --cs-bar-track: #ecdcc3; }

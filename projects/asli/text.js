@@ -1,0 +1,268 @@
+// Asli · page text in French and English.
+//
+// This is the ONLY place to edit the words on this page.
+// After editing, run:  python3 tools/sync-text.py asli
+// (it copies the French into index.html, so the page reads without JavaScript).
+//
+// - Keys match data-i18n="…" / data-i18n-attr="attr:…" in index.html.
+// - Values may contain simple HTML (<b>, <span lang="en">…</span>, links).
+// - French spacing (before : ; ! ? and inside « ») is added automatically.
+// - "draft": French strings not yet reviewed by Harshita. Remove a key once
+//   you've checked it. Open the page with ?drafts to see them outlined.
+// - The page text comes from source/asli/texte-asli.docx, word for word.
+//   Only the link preview, the image descriptions (alt) and the TODO note
+//   were written here.
+
+window.PAGE_TEXT = {
+  "draft": [
+    "meta.description",
+    "meta.ogImageAlt",
+    "context.coverAlt", "context.introAlt",
+    "research.packAlt", "research.logoAlt", "research.artAlt", "research.moodAlt",
+    "sketches.alt",
+    "angle.altA", "angle.altS", "angle.altLi", "angle.altAll", "angle.altLogo",
+    "logo.koraAlt", "logo.nimbuAlt", "logo.mittiAlt", "logo.jamunAlt",
+    "illus.fullAlt",
+    "illus.pause",
+    "campaign.alt1", "campaign.alt2", "campaign.alt3", "campaign.alt4",
+    "packaging.designAlt", "packaging.kanganAlt", "packaging.pouchAlt", "packaging.bagAlt",
+    "insta.alt1", "insta.alt2", "insta.alt3", "insta.alt4", "insta.alt5",
+    "insta.alt6", "insta.alt7", "insta.alt8", "insta.alt9"
+  ],
+  "fr": {
+    "meta.title": "Asli | Harshita Sharma",
+    "meta.description": "Asli, projet personnel : une marque fictive de bijoux en argent faits main en Inde. Direction artistique, identité visuelle, photographie et packaging par Harshita Sharma.",
+    "meta.ogTitle": "Asli | Harshita Sharma",
+    "meta.ogImageAlt": "Le design à plat de la boîte à kangan Asli : couvercle prune avec le logo, bordure de feuilles et fenêtre",
+    "head.role": "Projet personnel · marque fictive",
+    "head.when": "Nov. – déc. 2026",
+    "head.disciplines": "Direction artistique · Identité visuelle · Photographie · Packaging",
+
+    "context.title": "Contexte",
+    "context.text1": "« Asli » veut dire « vrai » en hindi. C’est une marque fictive de bijoux en argent, faits main en Inde.",
+    "context.text2": "Tout part d’un constat : sur les réseaux, le travail des artisans est souvent repris sans être crédité.",
+    "context.coverAlt": "Couverture Asli : des mains couvertes de bagues et de bijoux en argent sur une chemise blanche, et le mot « asli »",
+    "context.introAlt": "Page d’introduction : l’oiseau Asli, un portrait dans un médaillon et le mot « asli » sur fond prune, au-dessus de la bordure illustrée",
+
+    "challenge.title": "Enjeux",
+    "challenge.text": "Faire du bijou indien un essentiel de tous les jours, dans toutes les boîtes à bijoux. Pas une tendance.",
+
+    "research.title": "Recherche",
+    "research.text": "Boîtes à bracelets, étiquettes de bazar, mains couvertes d’argent : des objets indiens du quotidien, loin des codes du luxe.",
+    "research.cap": "Images de référence, non réalisées par moi.",
+    "research.tabPack": "Packaging",
+    "research.tabLogo": "Recherche logo",
+    "research.tabArt": "Direction artistique",
+    "research.tabMood": "L’univers Asli",
+    "research.logoCap": "Le paon dans l’art et les bijoux indiens",
+    "research.packAlt": "Planche de références : boîtes à bracelets, étiquettes et emballages de bazars indiens",
+    "research.logoAlt": "Planche de références : oiseaux en argent, bijoux et motifs au henné",
+    "research.artAlt": "Planche de références : mains couvertes de bagues, plateau de bagues, une boisson tenue par une main baguée",
+    "research.moodAlt": "Montage de références : bijoux en argent portés au quotidien, mains au henné, et les mots « Over it, On it, through it »",
+
+    "sketches.title": "Croquis",
+    "sketches.hand": "Pas mal, mais on dirait un dollar.",
+    "sketches.text1": "J’ai d’abord cherché un monogramme autour du S. Il ressemblait trop au signe dollar.",
+    "sketches.text2": "Alors j’ai mélangé les deux écritures, latine et devanagari, jusqu’à voir apparaître un oiseau.",
+    "sketches.alt": "Pages de carnet : recherches de monogrammes, puis des oiseaux dessinés au crayon",
+
+    "angle.title": "Parti pris",
+    "angle.pull": "Le nom devient l’oiseau.",
+    "angle.a": "<b>a :</b> la tête et le cou",
+    "angle.s": "<b>s :</b> le corps et la queue",
+    "angle.li": "<b>ली (li) :</b> l’aile",
+    "angle.hamsa": "Dans la tradition indienne, le hamsa sait séparer le lait de l’eau, le vrai du mélangé. Asli veut dire vrai.",
+    "angle.altA": "L’oiseau en gris ; la lettre a, en prune, forme la tête et le cou",
+    "angle.altS": "L’oiseau en gris ; la lettre s, en brun, forme le corps et la queue",
+    "angle.altLi": "L’oiseau en gris ; la lettre ली (li), en vert, forme l’aile",
+    "angle.altAll": "Les trois lettres ensemble sur l’oiseau",
+    "angle.altLogo": "Le logo final : l’oiseau Asli",
+
+    "logo.title": "Logo",
+    "logo.text": "Un seul dessin, quatre versions couleur.",
+    "logo.koraAlt": "Le logo en Mitti sur Kora",
+    "logo.nimbuAlt": "Le logo en Jamun sur Nimbu",
+    "logo.mittiAlt": "Le logo en Nimbu sur Mitti",
+    "logo.jamunAlt": "Le logo en Nimbu sur Jamun",
+
+    "colour.title": "Couleurs",
+    "colour.lead": "Calme à la base, vif dans le détail.",
+    "colour.kora": "Kora (écru)",
+    "colour.mitti": "Mitti (terre)",
+    "colour.nimbu": "Nimbu (citron vert)",
+    "colour.jamun": "Jamun (prune indienne)",
+    "colour.tints": "Teintes pour l’illustration : #B9D97C et #B7ADEB",
+
+    "type.title": "Typographie",
+    "type.rozha": "les titres",
+    "type.martel": "les textes, en latin et en hindi",
+    "type.courier": "les étiquettes et les chiffres",
+
+    "illus.title": "Illustration de marque",
+    "illus.text": "Une illustration dont chaque élément, oiseaux, fleurs et bordure, peut habiller les supports de la marque.",
+    "illus.pause": "Mettre le défilement en pause",
+    "illus.fullAlt": "L’illustration complète : oiseaux, fleurs et feuillages sur fond prune, avec la bordure en bas",
+
+    "campaign.title": "Campagne",
+    "campaign.hand": "Lumière, coiffure, maquillage : moi, moi et moi.",
+    "campaign.text": "Une chemise blanche, une cravate et de l’argent. Le bijou indien entre dans la tenue de tous les jours.",
+    "campaign.credit": "Photographie, lumière, coiffure, maquillage, stylisme et retouche : <strong>Harshita Sharma</strong> · Modèle : <strong>Harleen Kaur</strong>",
+    "campaign.alt1": "Campagne Asli : en pied, chemise blanche, cravate et jupe longue, contre un mur gris",
+    "campaign.alt2": "Campagne Asli : gros plan sur des mains couvertes de bagues en argent, sur la chemise et la cravate",
+    "campaign.alt3": "Campagne Asli : de profil contre un mur sombre, bijoux en argent sur la chemise blanche",
+    "campaign.alt4": "Campagne Asli : face à l’objectif, les mains sur la taille, pendentifs et bagues en argent",
+
+    "packaging.title": "Packaging",
+    "packaging.text": "La boîte à kangan s’inspire des boîtes à bracelets des bazars indiens, avec une fenêtre pour voir le bijou.",
+    "packaging.credit": "Design : <strong>Harshita Sharma</strong> · mise en situation générée par IA",
+    "packaging.designAlt": "Le design à plat de la boîte à kangan : couvercle prune avec le logo, bordure de feuilles et fenêtre",
+    "packaging.kanganAlt": "Mise en situation : la boîte à kangan, un bracelet visible par la fenêtre",
+    "packaging.pouchAlt": "Mise en situation : deux pochettes brunes avec le logo et la bordure",
+    "packaging.bagAlt": "Mise en situation : un sac en papier écru avec le logo",
+
+    "insta.title": "Instagram",
+    "insta.text": "Flash direct, objets du quotidien et bijoux en argent. Un univers intime, un peu en désordre.",
+    "insta.label": "Concept de compte Instagram",
+    "insta.crAi": "Image générée avec ChatGPT · direction artistique : <strong>Harshita Sharma</strong>",
+    "insta.crPhoto": "Photo : <strong>Harshita Sharma</strong> · Modèle : <strong>Harleen Kaur</strong>",
+    "insta.crPhotoAi": "Photo : <strong>Harshita Sharma</strong> · Modèle : <strong>Harleen Kaur</strong> · retouche avec IA",
+    "insta.alt1": "Barfi à la pistache couvert de feuille d’argent, avec deux bagues en argent posées dessus",
+    "insta.alt2": "Bracelets et bagues en argent oxydé dans une boîte ronde en métal",
+    "insta.alt3": "Mains au henné couvertes de bagues, qui déchirent un pain grillé au-dessus d’un bol de ghee",
+    "insta.alt4": "Une main au henné choisit une bague à pierre verte sur un plateau de bagues",
+    "insta.alt5": "Mains sur la taille, chemise blanche et cravate, pendentifs et bagues en argent",
+    "insta.alt6": "Le modèle en chemise blanche, une bouche en cœur, le regard de côté",
+    "insta.alt7": "Une main au henné couverte de bagues tient un verre de boisson verte",
+    "insta.alt8": "Une gamelle : dal, légumes et bijoux en argent dans les compartiments",
+    "insta.alt9": "Chemise blanche et cravate, boucles d’oreilles et bagues en argent",
+
+    "back.title": "Avec le recul",
+    "back.text": "J’ai beaucoup recommencé : le logo, les couleurs, les typographies. Le projet est devenu plus fort quand j’ai commencé à enlever des choses.",
+
+    "credits.title": "Crédits",
+    "credits.allL": "Concept, direction artistique, identité et illustration",
+    "credits.photoL": "Photographie, lumière, coiffure, maquillage, stylisme et retouche",
+    "credits.modelL": "Modèle",
+    "credits.aiL": "Images générées par IA",
+    "credits.ai": "ChatGPT, dirigées par <strong>Harshita Sharma</strong>",
+    "credits.toolL": "Outil"
+  },
+  "en": {
+    "meta.title": "Asli | Harshita Sharma",
+    "meta.description": "Asli, personal project: a fictional brand of silver jewellery handmade in India. Art direction, visual identity, photography and packaging by Harshita Sharma.",
+    "meta.ogTitle": "Asli | Harshita Sharma",
+    "meta.ogImageAlt": "The flat design of the Asli kangan box: plum lid with the logo, leaf border and window",
+    "head.role": "Personal project · fictional brand",
+    "head.when": "Nov – Dec 2026",
+    "head.disciplines": "Art direction · Visual identity · Photography · Packaging",
+
+    "context.title": "Context",
+    "context.text1": "“Asli” means “real” in Hindi. It is a fictional brand of silver jewellery, handmade in India.",
+    "context.text2": "It started with something I kept seeing online: artisans’ work used without credit.",
+    "context.coverAlt": "Asli cover: hands covered in silver rings and jewellery on a white shirt, and the word “asli”",
+    "context.introAlt": "Intro page: the Asli bird, a portrait in a medallion and the word “asli” on plum, above the illustrated border",
+
+    "challenge.title": "Challenge",
+    "challenge.text": "Make Indian jewellery an everyday staple, in everyone’s jewellery box. Not a trend.",
+
+    "research.title": "Research",
+    "research.text": "Bangle boxes, bazaar labels, hands covered in silver: everyday Indian objects, far from luxury codes.",
+    "research.cap": "Reference images, not made by me.",
+    "research.tabPack": "Packaging",
+    "research.tabLogo": "Logo research",
+    "research.tabArt": "Art direction",
+    "research.tabMood": "The Asli mood",
+    "research.logoCap": "The peacock in Indian art and jewellery",
+    "research.packAlt": "Reference board: bangle boxes, labels and packaging from Indian bazaars",
+    "research.logoAlt": "Reference board: silver birds, jewellery and henna patterns",
+    "research.artAlt": "Reference board: hands covered in rings, a tray of rings, a drink held by a ringed hand",
+    "research.moodAlt": "Reference montage: silver jewellery worn every day, henna hands, and the words “Over it, On it, through it”",
+
+    "sketches.title": "Sketches",
+    "sketches.hand": "Good, but it looks like a dollar sign.",
+    "sketches.text1": "I first looked for a monogram built around the S. It looked too much like a dollar sign.",
+    "sketches.text2": "So I mixed the two scripts, Latin and Devanagari, until a bird appeared.",
+    "sketches.alt": "Sketchbook pages: monogram searches, then birds drawn in pencil",
+
+    "angle.title": "Creative angle",
+    "angle.pull": "The name becomes the bird.",
+    "angle.a": "<b>a:</b> the head and neck",
+    "angle.s": "<b>s:</b> the body and tail",
+    "angle.li": "<b>ली (li):</b> the wing",
+    "angle.hamsa": "In Indian tradition, the hamsa can separate milk from water, the real from the mixed. Asli means real.",
+    "angle.altA": "The bird in grey; the letter a, in plum, forms the head and neck",
+    "angle.altS": "The bird in grey; the letter s, in brown, forms the body and tail",
+    "angle.altLi": "The bird in grey; the letter ली (li), in green, forms the wing",
+    "angle.altAll": "The three letters together on the bird",
+    "angle.altLogo": "The final logo: the Asli bird",
+
+    "logo.title": "Logo",
+    "logo.text": "One drawing, four colour versions.",
+    "logo.koraAlt": "The logo in Mitti on Kora",
+    "logo.nimbuAlt": "The logo in Jamun on Nimbu",
+    "logo.mittiAlt": "The logo in Nimbu on Mitti",
+    "logo.jamunAlt": "The logo in Nimbu on Jamun",
+
+    "colour.title": "Colours",
+    "colour.lead": "Calm at the base, bright in the details.",
+    "colour.kora": "Kora (unbleached)",
+    "colour.mitti": "Mitti (earth)",
+    "colour.nimbu": "Nimbu (lime)",
+    "colour.jamun": "Jamun (Indian plum)",
+    "colour.tints": "Tints for the illustration: #B9D97C and #B7ADEB",
+
+    "type.title": "Typography",
+    "type.rozha": "headlines",
+    "type.martel": "text, in Latin and Hindi",
+    "type.courier": "labels and numbers",
+
+    "illus.title": "Brand illustration",
+    "illus.text": "One illustration whose elements, birds, flowers and border, can be used across the brand.",
+    "illus.pause": "Pause the scrolling",
+    "illus.fullAlt": "The full illustration: birds, flowers and leaves on plum, with the border at the bottom",
+
+    "campaign.title": "Campaign",
+    "campaign.hand": "Light, hair, make-up: me, me and me.",
+    "campaign.text": "A white shirt, a tie and silver. Indian jewellery becomes part of an everyday outfit.",
+    "campaign.credit": "Photography, lighting, hair, make-up, styling and editing: <strong>Harshita Sharma</strong> · Model: <strong>Harleen Kaur</strong>",
+    "campaign.alt1": "Asli campaign: full length, white shirt, tie and long skirt, against a grey wall",
+    "campaign.alt2": "Asli campaign: close-up of hands covered in silver rings, on the shirt and tie",
+    "campaign.alt3": "Asli campaign: in profile against a dark wall, silver jewellery on the white shirt",
+    "campaign.alt4": "Asli campaign: facing the camera, hands on the waist, silver pendants and rings",
+
+    "packaging.title": "Packaging",
+    "packaging.text": "The kangan box is inspired by bangle boxes from Indian bazaars, with a window to see the jewellery.",
+    "packaging.credit": "Design: <strong>Harshita Sharma</strong> · mockup generated with AI",
+    "packaging.designAlt": "The flat design of the kangan box: plum lid with the logo, leaf border and window",
+    "packaging.kanganAlt": "Mockup: the kangan box, a bangle seen through the window",
+    "packaging.pouchAlt": "Mockup: two brown pouches with the logo and the border",
+    "packaging.bagAlt": "Mockup: an unbleached paper bag with the logo",
+
+    "insta.title": "Instagram",
+    "insta.text": "Direct flash, everyday objects and silver. Intimate, and a little messy.",
+    "insta.label": "Instagram concept",
+    "insta.crAi": "Image generated with ChatGPT · art direction: <strong>Harshita Sharma</strong>",
+    "insta.crPhoto": "Photo: <strong>Harshita Sharma</strong> · Model: <strong>Harleen Kaur</strong>",
+    "insta.crPhotoAi": "Photo: <strong>Harshita Sharma</strong> · Model: <strong>Harleen Kaur</strong> · edited with AI",
+    "insta.alt1": "Pistachio barfi covered in silver leaf, with two silver rings on top",
+    "insta.alt2": "Oxidised silver bangles and rings in a round metal box",
+    "insta.alt3": "Henna hands covered in rings, tearing toasted flatbread over a bowl of ghee",
+    "insta.alt4": "A henna hand picks a green stone ring from a tray of rings",
+    "insta.alt5": "Hands on the waist, white shirt and tie, silver pendants and rings",
+    "insta.alt6": "The model in a white shirt, pouting, looking to the side",
+    "insta.alt7": "A henna hand covered in rings holds a cup of green drink",
+    "insta.alt8": "A tiffin: dal, vegetables and silver jewellery in the compartments",
+    "insta.alt9": "White shirt and tie, silver earrings and rings",
+
+    "back.title": "Looking back",
+    "back.text": "I started over many times: the logo, the colours, the fonts. The project got stronger when I began taking things away.",
+
+    "credits.title": "Credits",
+    "credits.allL": "Concept, art direction, identity and illustration",
+    "credits.photoL": "Photography, lighting, hair, make-up, styling and editing",
+    "credits.modelL": "Model",
+    "credits.aiL": "AI-generated images",
+    "credits.ai": "ChatGPT, directed by <strong>Harshita Sharma</strong>",
+    "credits.toolL": "Tool"
+  }
+}

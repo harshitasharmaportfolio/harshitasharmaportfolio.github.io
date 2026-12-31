@@ -1,0 +1,84 @@
+/* ── Logo Challenge theme ─────────────────────────────────
+   Loaded after assets/css/case-study.css, on projects/logo-challenge/ only.
+   Colours only: the logos have transparent backgrounds, so the page is
+   plain white (like Symbiotika) and every logo sits on white. Fonts and
+   sizes are shared by every case study (assets/css/tokens.css). */
+
+.cs-logo-challenge {
+  --cs-ink: #141210;
+  --cs-soft: #4a443d;
+  --cs-mute: #949089;   /* 3:1 on white */
+  --cs-line: #e6e1d9;
+  --cs-bg: #ffffff;
+  background: var(--cs-bg);
+}
+/* The layer behind the page (seen when overscrolling) is white too. */
+html:has(body.cs-logo-challenge) { background: #ffffff; }
+
+/* Enlarged logos: on white, not on the dark lightbox backdrop (their lines are black). */
+.cs-logo-challenge .cs-lightbox-img { background: #ffffff; }
+
+/* Phones: the caption under the rounds always keeps room for two lines, so
+   a longer caption (round 1) never shrinks the stage, and every round shows
+   its logos at exactly the same size. */
+@media (max-width: 820px) {
+  .cs-logo-challenge .cs-captions { min-height: calc(var(--fs-caption) * 1.45 * 2); }
+}
+
+/* ── The rules: three round formats, large, at the top ───── */
+.cs-logo-challenge .lc-rules { justify-content: flex-start; gap: clamp(.8rem, 2.4vh, 1.6rem); padding-top: 2.1rem; }
+.lc-rounds { list-style: none; display: grid; gap: clamp(.4rem, 1.6vh, 1rem); }
+.lc-rounds li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.25rem; border-top: 1px solid var(--cs-line); padding-top: clamp(.3rem, 1vh, .6rem); }
+.lc-round { min-width: 7.5rem; font-size: 1rem; font-weight: 500; color: var(--cs-soft); text-transform: uppercase; letter-spacing: .06em; }
+.lc-format {
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-title);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.lc-total { font-size: var(--fs-body); font-weight: 500; }
+.lc-why { max-width: 32ch; font-size: var(--fs-heading); line-height: 1.3; }
+/* The handwritten note under the learnings. */
+.lc-hand { margin-top: var(--space-6); align-self: flex-start; }
+@media (max-width: 820px) {
+  .lc-format { font-size: clamp(1.75rem, 8.5vw, 2.25rem); }
+  .lc-round { min-width: 0; width: 100%; font-size: .875rem; }
+  .lc-why { font-size: 1.25rem; }
+}
+
+/* Phones: logo names and constraints are 16px, so a tile keeps room for up
+   to six lines under it, and every round is one large row that swipes
+   sideways (all logos keep the same size). */
+@media (max-width: 820px) {
+  .cs-logo-challenge .cs-grid[data-layout="logos"] { --cap: calc(var(--fs-caption) * 1.3 * 6 + .45rem); }
+}
+@media (max-width: 820px) {
+  .cs-logo-challenge .cs-grid[data-layout="logos"] {
+    --tile: min((100cqw - var(--space-5)) / 1.5, 100cqh - var(--space-5) - var(--cap));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--tile);
+  }
+}
+
+/* ── Rounds: large logos using the whole left area (desktop) ─────────
+   Each grid sets --n columns, --rows rows and --lines of text under a
+   logo (name, constraint). The tile is as large as both the width and
+   the height allow. The logo files are trimmed so every logo fills about
+   85% of its square: they all look the same size, none is cut. */
+@media (min-width: 821px) {
+  .cs-logo-challenge .cs-logos { justify-content: center; }
+  .cs-logo-challenge .cs-grid[data-layout="logos"] {
+    --gap: var(--space-6);
+    --cap: calc(var(--fs-caption) * 1.35 * var(--lines, 2) + .45rem);
+    --tile: min((100cqw - (var(--n) - 1) * var(--gap)) / var(--n),
+                (100cqh - (var(--rows, 2) - 1) * var(--gap) - var(--rows, 2) * var(--cap)) / var(--rows, 2));
+    gap: var(--gap);
+    justify-content: center;
+  }
+}
+
+/* Scroll bar colours (case-study.css). */
+.cs-logo-challenge { --cs-bar-thumb: #141210; --cs-bar-track: #e4e4e4; }

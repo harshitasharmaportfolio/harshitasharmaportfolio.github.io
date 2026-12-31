@@ -30,3 +30,22 @@ elements/infuzze/
 elements/loewe/
 elements/game/
 elements/things i want in my website/
+
+# Reference screen recording (over GitHub 100 MB limit)
+New projects/references/Passion gallery/*.mov
+
+# Symbiotika website recordings: replaced by the Vimeo embed (not used by the site)
+New projects/Symbiotika/website/1116.mp4
+New projects/Symbiotika/website/1116(1).mov
+
+# Large source / working folders (not part of the site).
+New projects/
+# elements/ is ignored EXCEPT elements/portraits/, which the homepage still
+# uses (until it moves in Phase 4). "elements/*" (not "elements/") is needed:
+# git can't re-include anything inside a folder that is ignored as a whole.
+elements/*
+!elements/portraits/
+sonam/
+infuzze/
+Screenshots/
+source/

@@ -1,0 +1,2007 @@
+/* ── Case study template (projects/gulaal, projects/symbiotika) ──────────
+   Scrollytelling: the left pane is pinned and shows one step at a time;
+   invisible one-screen "triggers" scroll behind it and pick the step.
+   One font (Bricolage Grotesque) and one size scale (title / heading /
+   body / small) for every project, from tokens.css. A page theme
+   (projects/<name>/theme.css) changes colours only. */
+
+/* Tokens (colours, fonts, sizes, spacing, motion, layers): tokens.css */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--cs-bg); scroll-behavior: smooth; }
+
+body {
+  background: var(--cs-bg);
+  /* Full-colour screens (data-tone, see case-study.js) fade the page colour. */
+  transition: background-color var(--cs-fade) ease, color var(--cs-fade) ease;
+  color: var(--cs-ink);
+  font-family: var(--cs-f-text);
+  font-weight: var(--cs-w-text);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:is(a, button):focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
+
+.cs-sr,
+html.js .cs-section-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* A section only groups its steps: it adds no box of its own, so the steps
+   still stack inside the stage exactly as before. Its title feeds the index
+   (and screen readers); it is shown on the page only without JS. */
+.cs-section { display: contents; }
+
+/* Small labels look the same on every project: uppercase, spaced. */
+:is(.cs-meta, .cs-back, .cs-back-all, .cs-count, .cs-label, .cs-series, .cs-quote figcaption,
+    .cs-concept span, .cs-credits dt, .cs-next-label, .cs-swatch-data dt,
+    .cs-contrast-title, .cs-specimen-name, .cs-specimen-scale small, .cs-logo-row figcaption b,
+    .cs-lightbox-count, .cs-sound) {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 500;
+}
+
+/* A word the project font can't draw (see --cs-glyphs in a theme). */
+/* A text block the project font can't fully draw (see --cs-glyphs in a
+   theme): the whole block, and everything styled inside it, switches to
+   the fallback font. */
+.cs-fb {
+  --cs-f-ui: var(--cs-f-fallback);
+  --cs-f-label: var(--cs-f-fallback);
+  --cs-f-text: var(--cs-f-fallback);
+  --cs-w-ui: var(--cs-w-fallback);
+  font-family: var(--cs-f-fallback, inherit);
+  font-weight: var(--cs-w-fallback, inherit);
+}
+.cs-fb * { font-family: inherit; font-weight: inherit; }
+
+/* ── Layout ─────────────────────────────────────────────── */
+
+.cs-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  column-gap: var(--space-columns);
+  padding-inline: var(--cs-pad);
+}
+
+/* Pinned left pane: header / stage / chrome. */
+.cs-pane {
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: var(--cs-bar-h);
+}
+
+/* One screen of scroll per step (created by case-study.js). They share the
+   pane's grid cell, so they must never catch clicks meant for the pane. */
+.cs-triggers { grid-area: 1 / 1; pointer-events: none; }
+.cs-pane { z-index: var(--z-content); }
+.cs-trigger { position: relative; height: 100vh; height: 100svh; }
+.cs-trigger > span { position: absolute; top: 0; }
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.cs-head {
+  position: relative;
+  flex: none;
+  padding-top: var(--space-head-top);
+}
+
+/* ── FR / EN toggle (built by i18n.js) ──────────────────── */
+.cs-lang {
+  position: absolute;
+  top: calc(var(--space-head-top) - .6rem);
+  right: 0;
+  z-index: calc(var(--z-bar) + 1);
+  display: flex;
+  align-items: center;
+  gap: .1rem;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  color: var(--cs-mute);
+}
+.cs-lang button {
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0 .3rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: .04em;
+  color: var(--cs-mute);
+  cursor: pointer;
+}
+.cs-lang button[aria-pressed="true"] { color: var(--cs-ink); text-decoration: underline; text-underline-offset: 4px; }
+/* Review mode (?drafts in the URL): outline French strings still in draft. */
+.cs-show-drafts [data-draft] { outline: 1px dashed #c2410c; outline-offset: 2px; }
+.cs-back {
+  display: inline-block;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  color: var(--cs-soft);
+  text-decoration: none;
+  margin-bottom: var(--space-head-gap);
+}
+.cs-title { line-height: 0; }
+/* A project without a logo file: its name as the title. */
+.cs-title-text {
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-title);
+  font-size: var(--fs-heading);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.cs-logo {
+  height: clamp(1.5rem, 2.4vw, 2.2rem);
+  width: auto;
+}
+.cs-meta {
+  margin-top: .55rem;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-2xs);
+  line-height: 1.7;
+  letter-spacing: .02em;
+  color: var(--cs-soft);
+}
+
+/* ── Stage: steps stacked, one visible ──────────────────── */
+
+.cs-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-block: var(--space-stage);
+}
+/* Steps (scroll) and slides (click/swipe inside a step) fade the same way. */
+.cs-step,
+.cs-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--cs-shift));
+  transition:
+    opacity var(--cs-fade) ease,
+    transform var(--cs-fade) var(--ease-out),
+    visibility 0s linear var(--cs-fade);
+}
+/* Going forward: old item leaves upwards, new one rises from below. */
+:is(.cs-step, .cs-slide).is-before { transform: translateY(calc(var(--cs-shift) * -1)); }
+:is(.cs-step, .cs-slide).is-after  { transform: translateY(var(--cs-shift)); }
+:is(.cs-step, .cs-slide).is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+/* A slide is only as visible as its step: the active slide of a hidden
+   neighbour step must not catch clicks or be read out. */
+.cs-slide.is-active { visibility: inherit; }
+.cs-step:not(.is-active) { pointer-events: none; }
+/* Only the item on show and its neighbours are rendered (and so load their
+   images). html.js is set in <head>, so nothing far away loads up front. */
+html.js :is(.cs-step, .cs-slide):not(.is-near) { display: none; }
+
+/* A step holding click-through slides (Shoots). */
+.cs-slides {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Text steps (About, Brief, Looking back). */
+.cs-lead {
+  max-width: 30ch;
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+}
+
+/* Media steps: the work fills the stage. */
+.cs-media {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cs-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* A silent loop (e.g. a moving moodboard): sized like an image. */
+.cs-media > video { width: 100%; height: 100%; object-fit: contain; }
+
+/* Reels: 9:16, as tall as the stage allows. */
+.cs-reel {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  padding: 0;
+  background: var(--cs-line);
+  cursor: zoom-in;
+}
+.cs-reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-sound {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-small);
+  color: var(--cs-on-media);
+  background: var(--cs-scrim);
+  padding: .35rem .5rem;
+}
+
+/* ── Chrome under the stage: controls, caption, tabs ────── */
+
+.cs-chrome {
+  flex: none;
+  padding-bottom: var(--space-chrome-bottom);
+}
+
+.cs-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  transition: opacity var(--dur-controls) ease;
+}
+/* Arrows off: they hide but keep their room (the row never changes height);
+   the "next" button that sits in this row on phones stays. */
+.cs-controls > * { transition: opacity var(--dur-controls) ease; }
+.cs-controls.is-off > :not(.cs-go) { opacity: 0; visibility: hidden; }
+.cs-arrow {
+  width: var(--cs-hit);
+  height: var(--cs-hit);
+  border: 1px solid var(--cs-ink);
+  background: transparent;
+  color: var(--cs-ink);
+  font: 400 1.1rem/1 var(--cs-f-ui);
+  cursor: pointer;
+  transition: background var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+.cs-arrow:disabled { opacity: .25; cursor: default; background: transparent; color: var(--cs-ink); }
+.cs-dots { display: flex; gap: .45rem; }
+.cs-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--cs-mute);
+  cursor: pointer;
+}
+.cs-dot[aria-current="true"] { background: var(--cs-ink); }
+.cs-count {
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-small);
+  color: var(--cs-soft);
+  min-width: 3.5em;
+  text-align: center;
+}
+
+/* Captions and tab bars sit in one cell and cross-fade, so height never jumps. */
+.cs-swap { display: grid; }
+.cs-swap > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-swap) ease, visibility 0s linear var(--dur-swap);
+}
+.cs-swap > .is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+.cs-captions { margin-top: .9rem; }
+.cs-caption {
+  max-width: 56ch;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--cs-soft);
+}
+.cs-caption b {
+  font-family: var(--cs-f-ui);
+  font-size: 1em;
+  color: var(--cs-ink);
+  margin-right: .5em;
+}
+.cs-note {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 1em;
+  font-style: italic;
+}
+.cs-more {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  color: var(--cs-ink);
+  text-underline-offset: 4px;
+}
+
+.cs-tabbars { margin-top: var(--space-4); }
+/* Only the current section's tab bar takes room (sections without tabs
+   don't keep an empty strip). */
+html.js .cs-tabbars > :not(.is-on) { display: none; }
+
+/* Tabs are buttons: outlined like the arrows, the current one filled. */
+.cs-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-small);
+}
+.cs-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 .9rem;
+  border: 1px solid var(--cs-ink);
+  background: transparent;
+  color: var(--cs-ink);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+.cs-tabs a[aria-current="true"] { background: var(--cs-ink); color: var(--cs-bg); }
+.cs-tabs a:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 2px; }
+
+/* ── Section index (right) ──────────────────────────────── */
+
+.cs-index {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .1em;
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  text-align: center;
+}
+/* Dock: the names are small, the current one is big and its two neighbours
+   a little bigger (data-near, set by case-study.js). The size eases, so the
+   list breathes as the visitor scrolls or clicks. Every name keeps a tall
+   enough click area. */
+.cs-index > a {
+  display: block;
+  padding-block: .2rem;
+  text-decoration: none;
+  color: var(--cs-mute);
+  font-size: var(--fs-body);
+  line-height: 1.15;
+  letter-spacing: -.005em;
+  transition: font-size var(--dur-index) var(--ease-out), color var(--dur-controls) ease;
+}
+.cs-index > a[data-near] { font-size: var(--fs-heading); color: var(--cs-soft); }
+.cs-index > a[aria-current="true"] {
+  color: var(--cs-ink);
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+}
+
+/* ── "Next" button (built by case-study.js) ───────────────
+   A big round arrow centred under the work, its name small below it.
+   Desktop: its own row at the foot of the work column. Phones: the middle
+   of the arrow row (see the phone rules). On the last screen the arrow turns
+   to point right: it opens the next project. */
+.cs-gorow {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+/* Short desktop screens: the button sits under the section names instead
+   (case-study.js moves it), and its empty row takes no space. */
+.cs-go-in-index .cs-gorow { display: none; }
+.cs-index > .cs-go { margin-top: var(--space-4); }
+.cs-go {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cs-ink);
+  font-family: var(--cs-f-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cs-go-circle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--cs-go-size, clamp(2.9rem, 6vh, 3.5rem));
+  height: var(--cs-go-size, clamp(2.9rem, 6vh, 3.5rem));
+  border-radius: 50%;
+  background: var(--cs-ink);
+  color: var(--cs-bg);
+  box-shadow: inset 0 0 0 1.5px var(--cs-ink);
+  transition: background var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+.cs-go-arrow {
+  width: 48%;
+  height: 48%;
+  transition: transform var(--dur-index) var(--ease-out);
+}
+.cs-go.is-project .cs-go-arrow { transform: rotate(-90deg); }
+.cs-go-text {
+  max-width: 100%;
+  font-size: var(--fs-small);
+  line-height: 1.25;
+  letter-spacing: .01em;
+  color: var(--cs-soft);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-go:focus-visible { outline: none; }
+.cs-go:focus-visible .cs-go-circle { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
+.cs-go.is-hint .cs-go-arrow { animation: cs-go-hint 1.8s ease-in-out 2; }   /* twice, with the scroll bar's handle */
+@keyframes cs-go-hint {
+  0%, 100% { transform: translateY(-9%); }
+  50% { transform: translateY(12%); }
+}
+.cs-go.is-project.is-hint .cs-go-arrow { animation: none; }
+
+/* Hover colours only where there is a real pointer; on phones a tapped
+   link would otherwise stay highlighted. */
+@media (hover: hover) {
+  .cs-lang button:hover { color: var(--cs-ink); }
+  .cs-back:hover { color: var(--cs-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .cs-arrow:hover { background: var(--cs-ink); color: var(--cs-bg); }
+  .cs-go:hover .cs-go-circle { background: var(--cs-bg); color: var(--cs-ink); }
+  .cs-go:hover .cs-go-text { color: var(--cs-ink); }
+  .cs-tabs a:not([aria-current="true"]):hover { background: var(--cs-line); box-shadow: inset 0 0 0 1px var(--cs-ink); }
+  .cs-index > a:hover { color: var(--cs-soft); }
+  .cs-button:hover { background: var(--cs-ink); color: var(--cs-bg); }
+  .cs-arrow:disabled:hover { background: transparent; color: var(--cs-ink); }
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+
+.cs-foot {
+  padding: var(--space-7) var(--cs-pad) var(--space-8);
+  border-top: 1px solid var(--cs-line);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+}
+.cs-foot a { color: var(--cs-soft); text-underline-offset: 3px; }
+
+/* ── Lightbox: a reel with sound, or grid images with prev / next ── */
+
+.cs-lightbox {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: visible;
+  color: var(--cs-on-media);
+}
+.cs-lightbox::backdrop { background: var(--cs-backdrop); }
+.cs-lightbox video {
+  height: 92vh;
+  height: 92svh;
+  max-width: 96vw;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+}
+.cs-lightbox-img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 9rem);
+  max-height: calc(100vh - 6.5rem);
+  max-height: calc(100svh - 6.5rem);
+  object-fit: contain;
+}
+.cs-lightbox-foot {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-5);
+  max-width: calc(100vw - 2rem);
+  margin: var(--space-3) auto 0;
+  font-family: var(--cs-f-text);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+.cs-lightbox-count { font-family: var(--cs-f-label); font-size: var(--fs-xs); white-space: nowrap; }
+:is(.cs-lightbox-close, .cs-lightbox-nav) {
+  position: fixed;
+  width: var(--cs-hit);
+  height: var(--cs-hit);
+  border: 1px solid var(--cs-on-media);
+  background: transparent;
+  color: var(--cs-on-media);
+  font: 400 1.4rem/1 var(--cs-f-ui);
+  cursor: pointer;
+}
+.cs-lightbox-close { top: .75rem; right: .75rem; }
+.cs-lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+.cs-lightbox-nav[data-dir="prev"] { left: .75rem; }
+.cs-lightbox-nav[data-dir="next"] { right: .75rem; }
+.cs-lightbox-nav:disabled { opacity: .3; cursor: default; }
+.cs-lightbox :focus-visible { outline: 2px solid var(--cs-on-media); outline-offset: 3px; }
+
+/* Captions only take room for the current section (set by case-study.js). */
+html.js .cs-captions > :not(.is-sec) { display: none; }
+
+/* ── Steps with text beside / under the work ────────────── */
+
+/* Desktop: work on the left, text on the right. */
+.cs-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-split);
+  align-items: center;
+}
+.cs-split > .cs-media,
+.cs-split > .cs-slides { height: 100%; }
+/* Stacked: work on top, text under it (wide work, e.g. the website). */
+.cs-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+}
+.cs-stack > .cs-media,
+.cs-stack > .cs-slides { flex: 1; min-height: 0; }
+
+.cs-body {
+  max-width: 46ch;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+}
+.cs-stack > .cs-body { max-width: 70ch; flex: none; }
+.cs-body--wide { max-width: 60ch; }
+.cs-body p + p { margin-top: .7em; }
+.cs-pull {
+  margin-top: 1em;
+  font-size: var(--fs-heading);
+  line-height: 1.2;
+}
+.cs-aside { color: var(--cs-soft); font-size: var(--fs-body); }
+.cs-body > .cs-pull:first-child { margin-top: 0; }
+
+.cs-list { list-style: none; max-width: 40rem; }
+.cs-list li {
+  font-size: var(--fs-list);
+  line-height: 1.35;
+  padding-block: .55em;
+  border-top: 1px solid var(--cs-line);
+}
+.cs-list li:last-child { border-bottom: 1px solid var(--cs-line); }
+
+.cs-quote { max-width: 46rem; }
+.cs-quote blockquote {
+  max-width: 26ch;
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+}
+.cs-quote .cs-translation {
+  max-width: 46ch;
+  margin-top: var(--space-5);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--cs-soft);
+}
+.cs-quote figcaption {
+  margin-top: var(--space-6);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-credit);
+  letter-spacing: .03em;
+}
+
+/* Square-cornered text button ("Visit the live site ↗", "Read the full letter ↗"). */
+.cs-button {
+  display: inline-block;
+  margin-top: var(--space-6);
+  padding: .7rem var(--space-5);
+  border: 1px solid var(--cs-ink);
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-button);
+  text-decoration: none;
+  color: var(--cs-ink);
+  transition: background var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+
+/* A format that is still a concept: its name, set large, instead of an image. */
+.cs-concept {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--cs-line);
+}
+.cs-concept strong {
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-2xl);
+}
+.cs-concept span {
+  margin-top: var(--space-3);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-sm);
+  letter-spacing: .06em;
+  color: var(--cs-soft);
+}
+
+/* ── Simple browser frame around the website video ──────── */
+
+.cs-media--frame {
+  flex-direction: column;
+  container-type: size;
+}
+.cs-browser {
+  /* As wide as the stage allows while the 16:9-ish video still fits in height. */
+  /* --frame-reserve: room for the bar and the button under the frame. */
+  width: min(100cqw, calc((100cqh - 2.2rem - var(--frame-reserve, 4rem)) * 1.7406));
+  border: 1px solid var(--cs-ink);
+  background: var(--cs-bg);
+}
+.cs-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.2rem;
+  padding-inline: .75rem;
+  border-bottom: 1px solid var(--cs-ink);
+}
+.cs-browser-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--cs-ink);
+}
+.cs-browser-bar span {
+  margin-left: var(--space-4);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-small);
+  color: var(--cs-soft);
+}
+.cs-browser-screen {
+  position: relative;
+  aspect-ratio: 1 / .5745;
+  background: var(--cs-line);
+}
+.cs-browser-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ══ Template blocks ═══════════════════════════════════════════════════
+   Every block sits inside a .cs-step and must fit the stage (the pinned
+   work area): blocks grow with flex: 1 and never push the page. On phones
+   (≤ 820px) wide blocks turn into a horizontal swipe strip ([data-scroll])
+   instead of shrinking. Demo of every block: projects/_template/. */
+
+/* ── Placeholder for missing content ────────────────────── */
+/* Visitors never see a TODO: only review mode (?drafts, set by the scripts)
+   shows them. Also covers pages viewed without JavaScript. */
+html:not(.cs-show-drafts) :is(.cs-todo, .cs-todo-inline, [data-visible="drafts"]) { display: none !important; }
+html:not(.cs-show-drafts) .cs-slide:has(.cs-vimeo[data-src=""]) { display: none !important; }
+html.cs-show-drafts :is(.cs-todo, .cs-todo-inline, [data-visible="drafts"] .cs-section-title) { outline: 2px solid #c2410c; outline-offset: 2px; }
+.cs-todo {
+  flex: 1;
+  min-height: 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 2px dashed var(--cs-soft);
+  color: var(--cs-soft);
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  text-align: center;
+}
+.cs-todo::before,
+.cs-todo-inline::before {
+  content: "TODO";
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+}
+.cs-todo-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5em;
+  padding: .1em .45em;
+  border: 1px dashed var(--cs-soft);
+  color: var(--cs-soft);
+  font-family: var(--cs-f-ui);
+  font-size: .8em;
+}
+.cs-todo-inline::before { font-size: .75em; }
+
+/* ── 1 · Visible step label: "01 — Contexte" ─────────────── */
+.cs-step.has-label { padding-top: calc(var(--fs-xs) * 1.7 + var(--space-3)); }
+.cs-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: .6em;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: var(--cs-soft);
+}
+.cs-label b { font-weight: inherit; color: var(--cs-ink); }
+
+/* ── Series badge: "Né du Logo Challenge →" ─────────────── */
+.cs-series {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: var(--space-3);
+  padding: .3rem .55rem;
+  border: 1px solid var(--cs-ink);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  letter-spacing: .03em;
+  color: var(--cs-ink);
+  text-decoration: none;
+}
+
+/* ── 2 · Grids: 2-up, 3-up, 2×2, moodboard wall ─────────── */
+.cs-grid {
+  --cols: 2;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.cs-grid[data-layout="3"] { --cols: 3; }
+.cs-grid[data-layout="2x2"] { --cols: 2; }
+.cs-grid[data-layout="wall"] { --cols: 4; grid-auto-flow: dense; gap: var(--space-2); }
+.cs-grid-item {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cs-grid[data-layout="wall"] .cs-grid-item[data-span~="wide"] { grid-column: span 2; }
+.cs-grid[data-layout="wall"] .cs-grid-item[data-span~="tall"] { grid-row: span 2; }
+.cs-zoom {
+  flex: 1;
+  min-height: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--cs-line);
+  cursor: zoom-in;
+}
+.cs-zoom img { width: 100%; height: 100%; object-fit: cover; }
+.cs-grid[data-fit="contain"] .cs-zoom { background: transparent; }
+.cs-grid[data-fit="contain"] .cs-zoom img { object-fit: contain; }
+.cs-grid-item figcaption {
+  flex: none;
+  margin-top: .35rem;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-caption);
+  color: var(--cs-soft);
+}
+/* A tile that grew into its own case study. */
+.cs-developed {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--cs-ink);
+  border-top: 0;
+  background: var(--cs-bg);
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-button);
+  color: var(--cs-ink);
+  text-decoration: none;
+}
+.cs-grid-item:has(.cs-developed) .cs-zoom { outline: 1px solid var(--cs-ink); outline-offset: -1px; }
+
+/* ── Logo series: every logo the same size, its name under it ──
+   <div class="cs-logos"><div class="cs-grid" data-layout="logos" style="--n: 5">
+     <figure class="cs-grid-item"><button class="cs-zoom">…</button>
+       <figcaption><b>Name</b><span class="cs-constraint">…</span></figcaption>
+   One tile size for the whole page, worked out from the stage (5 across,
+   2 rows, room for four caption lines): every round shows its logos at the
+   same size, whatever --n (columns) it uses. Phones: two rows that swipe
+   sideways; --m sets the columns there (default: --n). */
+.cs-logos {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  container-type: size;
+}
+.cs-grid[data-layout="logos"] {
+  --cap: calc(var(--fs-caption) * 1.35 * 4 + .45rem);   /* name + constraint: up to 4 lines */
+  --tile: min((100cqw - 4 * var(--space-5)) / 5, (100cqh - var(--space-5) - 2 * var(--cap)) / 2);
+  flex: none;
+  grid-template-columns: repeat(var(--n, 5), var(--tile));
+  grid-auto-rows: auto;
+  gap: var(--space-5);
+  justify-content: start;
+  align-content: center;
+}
+.cs-grid[data-layout="logos"] .cs-zoom {
+  flex: none;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid var(--cs-line);
+}
+.cs-grid[data-layout="logos"] .cs-zoom img { object-fit: contain; }
+.cs-grid[data-layout="logos"] figcaption {
+  min-height: var(--cap);       /* includes the space above the name (padding), so the tile maths add up */
+  padding-top: .45rem;
+  margin-top: 0;
+  line-height: 1.35;
+  color: var(--cs-ink);
+}
+.cs-grid[data-layout="logos"] figcaption b { display: block; font-family: var(--cs-f-ui); font-weight: var(--cs-w-ui); }
+.cs-constraint { display: block; color: var(--cs-soft); }
+
+/* A tile that links to the project it grew into: the logo, then the link. */
+.cs-grown { container-type: size; }
+.cs-tile {
+  display: flex;
+  flex-direction: column;
+  width: min(100cqw, 100cqh - 2.8rem);
+  color: var(--cs-ink);
+  text-decoration: none;
+}
+.cs-tile-img { aspect-ratio: 1; background: #fff; border: 1px solid var(--cs-ink); }
+.cs-tile-img img { width: 100%; height: 100%; object-fit: contain; }
+
+/* "-ai / -mix / -ref" images: a small caption under the image. */
+.cs-origin {
+  display: block;
+  flex: none;
+  margin-top: .3rem;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-caption);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--cs-soft);
+}
+.cs-has-origin { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 0; }
+.cs-has-origin > img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+
+/* A build in place (Asli's logo, letter by letter): steps marked .cs-still
+   cross-fade on the same spot instead of sliding, so what stays the same
+   doesn't move and only the new part appears. */
+:is(.cs-step, .cs-slide).cs-still,
+:is(.cs-step, .cs-slide).cs-still.is-before,
+:is(.cs-step, .cs-slide).cs-still.is-after { transform: none; }
+/* The build list: earlier parts stay, softer; the new one is in full ink. */
+.cs-build-list { list-style: none; margin-top: var(--space-5); }
+.cs-build-list li { padding-block: .35em; color: var(--cs-soft); }
+.cs-build-list li.is-new { color: var(--cs-ink); }
+.cs-build-list b { font-family: var(--cs-f-ui); font-weight: var(--cs-w-ui); margin-right: .4em; }
+
+/* A decor screen between two sections (aria-hidden, no label): one drawing,
+   centred, with a lot of space around it. */
+.cs-step.cs-interlude { align-items: center; }
+.cs-interlude img { width: min(60%, 28rem); max-height: 45%; object-fit: contain; }
+.cs-interlude img.is-wide { width: min(92%, 44rem); }
+.cs-interlude .is-mirror { transform: scaleX(-1); }
+
+/* ── 3 · Full-bleed image: out to the screen edge ───────── */
+.cs-bleed {
+  flex: 1;
+  min-height: 0;
+  margin-inline-start: calc(var(--cs-pad) * -1);
+  margin-inline-end: calc(var(--space-columns) * -.5);
+}
+.cs-bleed img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── 4 · Before / after ──────────────────────────────────── */
+.cs-compare {
+  --pos: 50%;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.cs-compare figure { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cs-compare figure img { flex: 1; min-height: 0; }
+.cs-compare[data-mode="side"] figcaption { position: static; align-self: flex-start; margin-top: .35rem; padding: 0; background: none; color: var(--cs-soft); }
+.cs-compare img { width: 100%; height: 100%; object-fit: contain; }
+.cs-compare figcaption {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: .25rem .45rem;
+  background: var(--cs-bg);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+}
+.cs-compare[data-mode="slider"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: size;
+  touch-action: pan-y;
+  user-select: none;
+}
+/* Built by case-study.js; --ratio is read from the first image. */
+.cs-compare-box {
+  position: relative;
+  display: grid;
+  width: min(100cqw, 100cqh * var(--ratio, 1.5));
+  aspect-ratio: var(--ratio, 1.5);
+}
+.cs-compare-box > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.cs-compare-box img { object-fit: cover; }
+.cs-compare[data-mode="slider"] .cs-compare-after { clip-path: inset(0 0 0 var(--pos)); }
+.cs-compare[data-mode="slider"] .cs-compare-after figcaption { left: auto; right: var(--space-2); }
+.cs-compare-line {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  width: 1px;
+  margin-left: var(--pos);
+  background: var(--cs-ink);
+  pointer-events: none;
+}
+.cs-compare-line::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--cs-hit);
+  height: var(--cs-hit);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--cs-ink);
+  background: var(--cs-bg);
+  font: 400 1rem/1 var(--cs-f-ui);
+  color: var(--cs-ink);
+}
+.cs-compare-range {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cs-compare:has(.cs-compare-range:focus-visible) .cs-compare-line::after { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
+
+/* ── 5 · Colour swatches ─────────────────────────────────── */
+.cs-palette {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.cs-swatches {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;   /* chip | data: shared by all cards */
+  gap: 0 var(--space-3);
+}
+.cs-swatch { min-width: 0; min-height: 0; display: flex; flex-direction: column; grid-row: span 2; }
+@supports (grid-template-rows: subgrid) {
+  .cs-swatch { display: grid; grid-template-rows: subgrid; }
+}
+.cs-swatch-chip {
+  flex: 1;
+  min-height: 4.5rem;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-3);
+  background: var(--c);
+  color: var(--c-text);
+  outline: 1px solid rgba(0, 0, 0, .08);
+  outline-offset: -1px;
+}
+.cs-swatch-name { font-family: var(--cs-f-ui); font-weight: var(--cs-w-ui); font-size: var(--fs-md); line-height: 1.2; }
+.cs-swatch-data {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .15rem .6rem;
+  align-content: start;
+  margin-top: var(--space-2);
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-button);
+  line-height: 1.35;
+}
+.cs-swatch-data dt { font-family: var(--cs-f-label); font-size: var(--fs-2xs); line-height: 1.9; color: var(--cs-soft); }
+.cs-swatch-data dd { min-width: 0; overflow-wrap: anywhere; }
+.cs-copy {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: copy;
+}
+.cs-copied {
+  position: absolute;
+  left: calc(100% + .4rem);
+  bottom: 0;
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-2xs);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--dur-tab) ease;
+}
+.cs-copy.is-copied .cs-copied { opacity: 1; }
+.cs-proportion { flex: none; display: flex; height: 2rem; }
+.cs-proportion span {
+  flex: var(--p) 1 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-2);
+  background: var(--c);
+  color: var(--c-text);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cs-contrast { flex: none; list-style: none; display: grid; gap: .3rem; }
+.cs-contrast-title { font-family: var(--cs-f-label); font-size: var(--fs-xs); color: var(--cs-soft); }
+.cs-contrast li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  max-width: 34rem;
+  gap: var(--space-3);
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-button);
+}
+.cs-contrast-sample {
+  display: grid;
+  place-items: center;
+  height: 1.8rem;
+  font-weight: 700;
+  outline: 1px solid rgba(0, 0, 0, .08);
+  outline-offset: -1px;
+}
+.cs-contrast-rating {
+  justify-self: start;
+  padding: .1rem .4rem;
+  border: 1px solid var(--cs-ink);
+  font-family: var(--cs-f-label);
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.cs-contrast-rating[data-level="fail"] { border-style: dashed; color: var(--cs-soft); }
+
+/* ── Parts: shown together on desktop, as mini tabs on phones ── */
+.cs-parts-tabs { display: none; }
+.cs-parts-tabs button {
+  min-height: 40px;
+  padding: 0 .2rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-md);
+  color: var(--cs-mute);
+  cursor: pointer;
+}
+.cs-parts-tabs button[aria-pressed="true"] { color: var(--cs-ink); border-bottom-color: var(--cs-ink); }
+
+/* ── 6 · Type specimen ──────────────────────────────────── */
+.cs-specimen {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4) var(--space-split);
+  font-family: var(--specimen-font, var(--cs-f-text));
+  font-weight: var(--specimen-weight, 400);
+}
+.cs-specimen > .cs-parts-tabs { grid-column: 1 / -1; }
+.cs-specimen-hero { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; min-height: 0; container-type: inline-size; }
+.cs-specimen-name { font-family: var(--cs-f-label); font-size: var(--fs-xs); color: var(--cs-soft); }
+/* Starting size; case-study.js then shrinks it so the LONGEST word fits the
+   column. Several words wrap between words, never inside one. */
+.cs-specimen-word {
+  font-size: clamp(2.4rem, 22cqi, 8.5rem);
+  line-height: .95;
+  letter-spacing: -.01em;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+/* Without JS there is no fitting: break a too-long word rather than overflow. */
+html:not(.js) .cs-specimen-word { overflow-wrap: anywhere; }
+.cs-specimen-why {
+  max-width: 40ch;
+  margin-top: var(--space-4);
+  font-family: var(--cs-f-text);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--cs-soft);
+}
+.cs-specimen-glyphs { align-self: end; font-size: clamp(1.05rem, 1.5vw, 1.4rem); line-height: 1.3; overflow-wrap: anywhere; }   /* specimen: its own size */
+.cs-specimen-scale { display: grid; gap: var(--space-2); align-content: start; }
+.cs-specimen-scale .lvl-1 { font-size: var(--fs-2xl); line-height: 1.05; }
+.cs-specimen-scale .lvl-2 { font-size: var(--fs-lg); line-height: 1.2; }
+.cs-specimen-scale .lvl-3 { font-size: var(--fs-base); line-height: 1.5; max-width: 46ch; }
+.cs-specimen-scale small { display: block; font-family: var(--cs-f-label); font-size: var(--fs-2xs); color: var(--cs-soft); }
+
+/* ── 7 · Logo system (one slide per part, with tabs) ─────── */
+.cs-logo-stage {
+  --bg: var(--cs-bg);
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--bg);
+  border: 1px solid var(--cs-line);
+}
+.cs-logo-stage > * { grid-area: 1 / 1; max-width: 70%; max-height: 100%; min-height: 0; }
+.cs-logo-stage img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.cs-logo-construction { opacity: 0; transition: opacity var(--dur-swap) ease; pointer-events: none; }
+.cs-logo-stage.show-construction .cs-logo-construction { opacity: 1; }
+.cs-toggle {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  min-height: 40px;
+  padding: 0 .8rem;
+  border: 1px solid var(--cs-ink);
+  background: transparent;
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-button);
+  color: var(--cs-ink);
+  cursor: pointer;
+}
+.cs-toggle[aria-pressed="true"] { background: var(--cs-ink); color: var(--cs-bg); }
+.cs-logo-clear {
+  padding: var(--clear, 12%);
+  outline: 1px dashed var(--cs-soft);
+}
+.cs-logo-clear img { outline: 1px solid var(--cs-ink); }
+.cs-logo-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.cs-logo-row figure { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cs-logo-row .cs-logo-tile {
+  --bg: var(--cs-bg);
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--cs-line);
+  overflow: hidden;
+}
+.cs-logo-tile img { max-width: 80%; max-height: 100%; object-fit: contain; }
+.cs-logo-row figcaption {
+  flex: none;
+  margin-top: .35rem;
+  font-family: var(--cs-f-ui);
+  font-size: var(--fs-button);
+  color: var(--cs-soft);
+}
+.cs-logo-row figcaption b { display: block; font-family: var(--cs-f-label); font-weight: 400; font-size: var(--fs-xs); color: var(--cs-ink); }
+/* Minimum size: the logo shown at its real minimum width. */
+.cs-logo-min .cs-logo-tile img { width: var(--w); max-width: none; }
+/* Don'ts: a thin diagonal strike across each tile. */
+.cs-logo-dont .cs-logo-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--cs-ink) calc(50% - 1px), var(--cs-ink) calc(50% + 1px), transparent calc(50% + 1px));
+  opacity: .55;
+}
+
+/* ── 8 · Stats / results ─────────────────────────────────── */
+.cs-results { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); }
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--space-6) var(--space-split);
+}
+.cs-stat { border-top: 1px solid var(--cs-ink); padding-top: var(--space-3); }
+.cs-stat-value {
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-2xl);
+  line-height: 1.05;
+}
+.cs-stat-label { margin-top: var(--space-2); font-size: var(--fs-base); line-height: 1.35; color: var(--cs-soft); }
+.cs-stat .cs-todo-inline { font-size: var(--fs-md); }
+
+/* ── 9 · Credits ─────────────────────────────────────────── */
+.cs-credits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-split);
+  max-width: 52rem;
+}
+.cs-credits > div { border-top: 1px solid var(--cs-line); padding-top: var(--space-3); }
+.cs-credits dt { font-family: var(--cs-f-label); font-size: var(--fs-xs); color: var(--cs-soft); }
+.cs-credits dd { margin-top: var(--space-2); font-size: var(--fs-base); line-height: 1.45; }
+.cs-team { list-style: none; display: grid; gap: .2rem; }
+.cs-team li { display: flex; flex-wrap: wrap; gap: 0 .5em; }
+.cs-team-role { color: var(--cs-soft); }
+.cs-credits .cs-wide { grid-column: 1 / -1; }
+
+/* ── 10 · Next project (page end) ───────────────────────── */
+.cs-foot:has(.cs-next) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+.cs-next {
+  display: block;
+  color: var(--cs-ink) !important;
+  text-decoration: none;
+}
+.cs-next-label { display: block; font-family: var(--cs-f-label); font-size: var(--fs-xs); color: var(--cs-soft); }
+.cs-next-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  margin-top: var(--space-2);
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-display);
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.cs-next-name span { transition: transform var(--dur-index) var(--ease-out); }
+
+@media (hover: hover) {
+  .cs-series:hover, .cs-developed:hover, .cs-tile:hover .cs-developed { background: var(--cs-ink); color: var(--cs-bg); }
+  .cs-zoom:hover img { opacity: .9; }
+  .cs-toggle:hover { background: var(--cs-ink); color: var(--cs-bg); }
+  .cs-next:hover .cs-next-name { text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: 2px; }
+  .cs-next:hover .cs-next-name span { transform: translateX(.15em); }
+  .cs-lightbox-nav:not(:disabled):hover, .cs-lightbox-close:hover { background: var(--cs-on-media); color: #000; }
+}
+
+/* ── Section note: once per section, under the caption ─── */
+.cs-notes { margin-top: var(--space-1); }
+.cs-section-note {
+  max-width: 56ch;
+  font-size: var(--fs-caption);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--cs-soft);
+}
+html.js .cs-notes > :not(.is-on) { display: none; }
+
+/* ── Approval flow: numbered steps with arrows ───────────
+   <ol class="cs-flow"><li><b>01</b> <span>step</span></li>…</ol> */
+.cs-flow {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--space-split);
+  counter-reset: flow;
+}
+.cs-flow > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--cs-ink);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+.cs-flow > li > b {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--cs-soft);
+}
+.cs-flow > li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: calc(var(--space-3) * -1 - .65em);
+  right: calc(var(--space-split) / -2 - .5em);
+  padding-inline: .2em;
+  background: var(--cs-bg);
+  font-size: var(--fs-body);
+  color: var(--cs-soft);
+}
+.cs-flow > li .cs-todo { min-height: 7rem; }
+
+/* ── Video frame (Vimeo, click to play) ─────────────────
+   As large as the stage allows at its own shape (data-ratio → --ratio). */
+.cs-media--video { container-type: size; }
+.cs-video {
+  position: relative;
+  display: flex;
+  width: min(100cqw, 100cqh * var(--ratio, 16 / 9));
+  aspect-ratio: var(--ratio, 16 / 9);
+  background: var(--cs-line);
+}
+.cs-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cs-video > .cs-todo { flex: 1; }
+html:not(.js) .cs-media--video { height: 60vh; }
+
+/* ── Inside the homepage overlay window ─────────────────── */
+
+html.cs-embedded .cs-back,
+html.cs-embedded .cs-back-all,
+html.cs-embedded .cs-foot:not(:has(.cs-next)) { display: none; }
+
+/* ── Without JavaScript: plain scrolling page ───────────── */
+
+html:not(.js) .cs-pane { position: static; height: auto; }
+html:not(.js) .cs-stage { margin: 0; }
+html:not(.js) .cs-slides { flex: none; }
+html:not(.js) :is(.cs-step, .cs-slide) {
+  position: static;
+  min-height: 80vh;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+html:not(.js) .cs-media > img { height: 80vh; }
+html:not(.js) .cs-reel { height: 80vh; }
+html:not(.js) .cs-chrome { display: none; }
+html:not(.js) .cs-index { display: none; }
+html:not(.js) [data-lang-only]:not([data-lang-only="fr"]) { display: none; }   /* without JS the page is French */   /* built by JS; titles show instead */
+html:not(.js) .cs-story { grid-template-columns: minmax(0, 1fr); }
+html:not(.js) .cs-section-title {
+  margin-top: var(--space-8);
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-ui);
+  font-size: var(--fs-xl);
+}
+html:not(.js) .cs-step .cs-caption { margin-block: var(--space-3) var(--space-5); }
+
+/* ── Mobile: index becomes a thin bar at the top ────────── */
+
+@media (max-width: 820px) {
+  .cs-story { grid-template-columns: minmax(0, 1fr); }
+  .cs-index {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-bar);
+    height: var(--cs-bar-h);
+    padding-inline: var(--cs-pad);
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--cs-bg);
+    border-bottom: 1px solid var(--cs-line);
+  }
+  .cs-index::-webkit-scrollbar { display: none; }
+  .cs-index { right: var(--cs-lang-w); }   /* the bar stops where the language toggle starts */
+  /* Toggle pinned at the right end of the top bar. */
+  .cs-lang {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--cs-lang-w);
+    justify-content: center;
+    height: var(--cs-bar-h);
+    background: var(--cs-bg);
+    border-bottom: 1px solid var(--cs-line);
+    border-left: 1px solid var(--cs-line);
+    font-size: var(--fs-phone-label);
+  }
+  .cs-lang button { min-height: 40px; }
+  .cs-index > a,
+  .cs-index > a[aria-current="true"] {
+    flex: none;
+    padding-block: .55rem;
+    font-size: .875rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .cs-index > a[data-near] { font-size: .9375rem; }
+  .cs-index > a[aria-current="true"] { font-size: 1.125rem; }
+
+  .cs-head { padding-top: var(--space-4); }
+  .cs-back { display: none; }
+  .cs-logo { height: 1.35rem; }
+  .cs-meta { margin-top: var(--space-2); font-size: var(--fs-phone-meta); line-height: 1.45; }
+  .cs-dots { display: none; }
+  .cs-arrow { width: 40px; height: 40px; }
+  /* The arrow row: ← (with the count under it) · the round "next" button in
+     the middle with its name below · →. A fixed height, so the work above it
+     never changes size from one screen to the next. */
+  .cs-go-in-controls .cs-controls {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+    grid-template-rows: 40px auto;
+    grid-template-areas: "prev go next" "count go .";
+    align-items: start;
+    column-gap: var(--space-2);
+    row-gap: 0;
+    height: calc(var(--cs-go-phone) + 1.15rem);
+  }
+  .cs-go-in-controls .cs-controls > [data-dir="prev"] { grid-area: prev; }
+  .cs-go-in-controls .cs-controls > [data-dir="next"] { grid-area: next; justify-self: end; }
+  .cs-go-in-controls .cs-controls > .cs-count { grid-area: count; min-width: 0; text-align: left; font-size: var(--fs-phone-label); line-height: 1.2; white-space: nowrap; }
+  html { --cs-go-phone: var(--cs-hit); }
+  .cs-controls > .cs-go { grid-area: go; justify-self: center; gap: .15rem; --cs-go-size: var(--cs-go-phone); }
+  .cs-controls > .cs-go .cs-go-text { font-size: var(--fs-phone-label); line-height: 1.15; }
+  .cs-lead { font-size: var(--fs-phone-lead); }
+
+  /* Text goes under the work. */
+  .cs-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+  .cs-body { max-width: none; font-size: var(--fs-phone-body); line-height: 1.45; }
+  .cs-pull { margin-top: .6em; }
+  .cs-list li { font-size: var(--fs-phone-list); }
+  .cs-quote blockquote { font-size: var(--fs-phone-quote); }
+  .cs-button { margin-top: var(--space-4); }
+
+  .cs-media--frame { --frame-reserve: 4.75rem; }
+
+  /* Tabs: a full 44px tap area on phones; they wrap, never scroll away. */
+  .cs-tabs a { min-height: var(--cs-hit); padding: 0 .75rem; }
+
+  /* ── Template blocks on phones ─────────────────────────── */
+  .cs-flow { grid-auto-flow: row; grid-auto-columns: auto; align-content: start; gap: var(--space-4); }
+  .cs-flow > li { flex-direction: row; align-items: baseline; gap: .6rem; padding-top: var(--space-2); }
+  .cs-flow > li:not(:last-child)::after { content: "↓"; top: auto; right: 0; bottom: calc(var(--space-4) * -1 - .35em); left: auto; }
+  .cs-flow > li .cs-todo { min-height: 3.5rem; }
+  /* Small labels never go below ≈ 11px. */
+  :is(.cs-label, .cs-series, .cs-grid-item figcaption, .cs-compare figcaption,
+      .cs-swatch-data dt, .cs-copied, .cs-proportion span, .cs-contrast-title,
+      .cs-contrast-rating, .cs-specimen-name, .cs-logo-row figcaption b,
+      .cs-credits dt, .cs-next-label, .cs-lightbox-count, .cs-todo::before) { font-size: var(--fs-phone-label); }
+  .cs-step.has-label { padding-top: calc(var(--fs-phone-label) * 1.7 + var(--space-2)); }
+
+  /* Wide blocks become a sideways swipe strip (hidden scrollbar, snap). */
+  :is(.cs-grid, .cs-swatches) { scrollbar-width: none; overscroll-behavior-x: contain; }
+  :is(.cs-grid, .cs-swatches)::-webkit-scrollbar { display: none; }
+
+  .cs-grid[data-layout="2"] { --cols: 1; }
+  .cs-grid:is([data-layout="3"], [data-layout="2x2"]) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .cs-grid[data-layout="wall"] {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column dense;
+    grid-auto-columns: 38%;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .cs-grid .cs-grid-item { scroll-snap-align: start; }
+  .cs-grid[data-layout="logos"] {
+    --tile: min((100cqw - var(--space-5)) / 2.35, (100cqh - var(--space-5) - 2 * var(--cap)) / 2);
+    max-width: 100%;
+    /* --m: columns on phones (a long round swipes sideways, row by row). */
+    grid-template-columns: repeat(var(--m, var(--n, 5)), var(--tile));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .cs-bleed { margin-inline: calc(var(--cs-pad) * -1); }
+
+  .cs-compare:not([data-mode="slider"]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-palette { gap: var(--space-3); }
+  .cs-swatches {
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .cs-swatch { scroll-snap-align: start; }
+  .cs-contrast li { grid-template-columns: 2.2rem minmax(0, 1fr) auto auto; gap: var(--space-2); font-size: var(--fs-phone-body); }
+
+  .cs-parts-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    border-bottom: 1px solid var(--cs-line);
+  }
+  html.js .cs-parts > .cs-part:not(.is-on) { display: none; }
+  .cs-specimen { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .cs-specimen > .cs-part { grid-row: 2; align-self: center; }
+  .cs-specimen-why { font-size: var(--fs-phone-body); }
+
+  .cs-logo-stage { padding: var(--space-4); }
+  .cs-logo-stage > * { max-width: 85%; }
+  .cs-logo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .cs-results { gap: var(--space-4); }
+  .cs-stats { row-gap: var(--space-3); }
+  .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .cs-stat-label { font-size: var(--fs-phone-body); }
+  .cs-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); }
+  .cs-credits > div { padding-top: var(--space-2); }
+  .cs-credits dd { margin-top: 0; font-size: var(--fs-phone-body); line-height: 1.35; }
+
+
+  .cs-lightbox-img { max-width: calc(100vw - 1rem); max-height: calc(100svh - 9rem); }
+  .cs-lightbox-nav { top: auto; bottom: .75rem; transform: none; }
+  .cs-lightbox-foot { padding-inline: 3.6rem; }
+}
+
+/* Short phones (e.g. 375 × 667): every pixel goes to the work. The header
+   keeps the logo and "dates · place"; text stacked under wide work uses the
+   caption size; the button under a browser frame is compact. */
+@media (max-width: 820px) and (max-height: 700px) {
+  /* The round "next" button is a little smaller (its name under it is
+     part of the tap area, so the whole button stays easy to tap). */
+  html { --cs-go-phone: 36px; }
+  .cs-go-in-controls .cs-controls { grid-template-rows: 36px auto; }
+  .cs-go-in-controls .cs-controls > .cs-arrow { width: 36px; height: 36px; }
+  /* Half the space between the work and the arrow row. */
+  .cs-stage { margin-bottom: calc(var(--space-stage) / 2); }
+  /* Logo captions a little tighter: a five-line caption still fits the
+     room the tile maths keep for four. */
+  .cs-grid[data-layout="logos"] figcaption { line-height: 1.22; }
+  .cs-meta > span:not(.cs-meta-when), .cs-meta > br { display: none; }
+  .cs-stack > .cs-body { font-size: var(--fs-caption); line-height: 1.4; }
+  .cs-media--frame { --frame-reserve: 3.25rem; }
+  .cs-media--frame .cs-button { margin-top: var(--space-2); padding: .45rem .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* Simple fade, no movement. */
+  :is(.cs-step, .cs-slide),
+  :is(.cs-step, .cs-slide).is-before,
+  :is(.cs-step, .cs-slide).is-after { transform: none; }
+  .cs-index > a, .cs-tabs a, .cs-go-arrow, .cs-go-circle { transition: none; }
+  .cs-go.is-hint .cs-go-arrow { animation: none; }
+}
+
+/* ── Handwritten note ──────────────────────────────────────
+   One short personal line per project, near its visual, slightly tilted,
+   never over text or faces. Caveat (hosted, tokens.css). */
+.cs-hand {
+  font-family: var(--cs-f-hand);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--cs-ink);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: .35em .6em;
+}
+
+/* ══ Visual pages (<body data-visual>: Gulaal, Asli, Symbiotika) ══════════
+   The work gets the room: a compact header; on desktop the tabs, small
+   arrows and the round arrow sit under the section names (.cs-side);
+   photos marked data-text="over" carry their text on the image (bottom
+   left, white on a soft dark fade), others have it beside them
+   (data-text="beside") or under them. Logos, moodboards, sketches,
+   colours, packaging and grids stay whole, with no text on top. */
+
+/* Text on the visual: the frame hugs the image as shown (never cropped),
+   the text sits at its bottom left. */
+.cs-visual .cs-media[data-text="over"] { container-type: size; }
+.cs-frame {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+.cs-frame > :is(img, video) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+.cs-local--over {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(2.5rem, 9cqh, 5.5rem) clamp(1rem, 3cqw, 1.75rem) clamp(.9rem, 2.6cqh, 1.4rem);
+  color: #fff;
+  /* Only as dark as the photo needs (--scrim, set per image). */
+  background: linear-gradient(to top,
+    rgba(0, 0, 0, var(--scrim, .6)) 0%,
+    rgba(0, 0, 0, calc(var(--scrim, .6) * .8)) 40%,
+    rgba(0, 0, 0, 0) 100%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.cs-local--over > * { max-width: 36rem; }
+.cs-local--over,
+.cs-local--over :is(.cs-caption, .cs-body, .cs-body p, .cs-local-note) {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.cs-local--over .cs-body { max-width: 36rem; }
+.cs-local--over .cs-pull { font-size: 1.2rem; font-weight: 600; margin-top: .5em; }
+.cs-local--over .cs-caption b { color: #fff; }
+.cs-local--over a { color: #fff; }
+.cs-local-note { margin-top: .4em; }
+
+/* A split whose text went onto the image: the image takes the whole row. */
+.cs-split--solo { grid-template-columns: minmax(0, 1fr) !important; }
+.cs-split--solo > .cs-media { height: 100%; }
+
+/* Text beside the visual (reels, posts with text in them). */
+.cs-beside {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(12rem, 22rem);
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: center;
+  align-items: end;
+  column-gap: var(--space-split);
+}
+.cs-beside > .cs-media { height: 100%; min-width: 0; }
+.cs-local--beside { padding-bottom: .25rem; }
+.cs-local--beside :is(.cs-caption, .cs-local-note) {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs-ink);
+}
+.cs-local--beside .cs-caption b { display: block; margin: 0 0 .25em; }
+.cs-body .cs-local-note { color: var(--cs-soft); }
+
+/* With its text on / beside the visual, the strip under the work is empty. */
+.cs-local-on .cs-chrome :is(.cs-captions, .cs-notes) { display: none; }
+
+@media (min-width: 821px) {
+  .cs-visual .cs-story { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+
+  /* Compact header: back link, logo and the meta on one line. */
+  .cs-visual .cs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: .25rem;
+    padding-right: 7rem;           /* room for FR / EN */
+  }
+  .cs-visual .cs-back { margin-bottom: 0; }
+  .cs-visual .cs-logo { height: 1.7rem; }
+  .cs-visual .cs-meta { margin-top: 0; line-height: 1.4; }
+  .cs-visual .cs-meta > br { display: none; }
+  .cs-visual .cs-meta > span + br + span::before { content: "·"; margin: 0 .55em; }
+  .cs-visual .cs-stage { margin-block: var(--space-3) var(--space-4); }
+  .cs-visual .cs-label { margin-bottom: var(--space-2); }
+
+  /* Work beside text: the work takes most of the row. */
+  .cs-visual .cs-split { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .cs-visual .cs-split > .cs-body { max-width: 34ch; }
+
+  /* The column is narrower here: the current name stays on one line. */
+  .cs-visual .cs-index > a[aria-current="true"] { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+  .cs-visual .cs-index > a[data-near] { font-size: clamp(1.25rem, 1.6vw, 1.6rem); }
+  .cs-visual .cs-index > a { white-space: nowrap; }
+
+  /* Tabs, small arrows and the round arrow, under the section names. */
+  .cs-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    width: 100%;
+    margin-top: var(--space-7);
+    font-size: var(--fs-body);
+  }
+  .cs-side .cs-tabbars { margin-top: 0; width: 100%; }
+  .cs-side .cs-tabs { justify-content: center; }
+  .cs-side .cs-controls { gap: var(--space-4); }
+  .cs-side .cs-controls.is-off { display: none; }
+  .cs-side .cs-go { margin-top: var(--space-2); }
+  .cs-go-in-side .cs-gorow { display: none; }
+  .cs-visual .cs-chrome { padding-bottom: var(--space-4); }
+  .cs-visual .cs-captions { margin-top: var(--space-2); }
+  .cs-visual.cs-local-on .cs-chrome { padding-bottom: 0; }
+}
+/* Short laptop screens (1024 × 640): tighter gaps under the section names,
+   so the round arrow stays on screen when there are many tabs. */
+@media (min-width: 821px) and (max-height: 700px) {
+  .cs-side { gap: var(--space-2); margin-top: var(--space-3); }
+  .cs-side .cs-go { margin-top: 0; }
+  /* Tabs on one sideways row, as on phones. */
+  .cs-side .cs-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .cs-side .cs-tabs::-webkit-scrollbar { display: none; }
+  .cs-side .cs-tabs a { flex: none; }
+}
+
+@media (max-width: 820px) {
+  /* Phones: a compact header (role and dates on one line; the section
+     name is already in the top bar), tabs on one sideways row. */
+  .cs-visual .cs-meta { margin-top: var(--space-2); line-height: 1.4; }
+  .cs-visual .cs-meta > br,
+  .cs-visual .cs-meta > span:not(:first-child):not(.cs-meta-when) { display: none; }
+  .cs-visual .cs-meta > .cs-meta-when::before { content: "·"; margin: 0 .5em; }
+  .cs-visual .cs-label { display: none; }
+  .cs-visual .cs-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .cs-visual .cs-tabs::-webkit-scrollbar { display: none; }
+  .cs-visual .cs-tabs a { flex: none; }
+  /* Phones: the visual uses the full width, with the same fade. */
+  .cs-visual .cs-media[data-text="over"] { margin-inline: calc(var(--cs-pad) * -1); }
+  .cs-visual .cs-split--solo { margin-inline: 0; }
+  .cs-local--over { padding: 3rem 1rem .9rem; }
+  .cs-beside { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--space-3); }
+  .cs-local--beside { padding-bottom: 0; }
+}
+
+/* ══ Small text: readable everywhere ═════════════════════════════════════
+   Captions, notes, credits, logo names and constraints: at least 16px,
+   medium weight, never italic, full-strength colour. Names in a credit
+   line are bold (<strong>). The credits section is 18px or more on desktop. */
+:root :is(.cs-caption, .cs-section-note, .cs-note, .cs-origin, .cs-local-note,
+    .cs-grid-item figcaption, .cs-logo-row figcaption, .cs-compare figcaption, .cs-quote figcaption,
+    .cs-constraint, .cs-lightbox-cap, .cs-media-credit) {
+  font-size: max(1rem, var(--fs-caption));
+  font-weight: 500;
+  font-style: normal;
+  color: var(--cs-ink);
+}
+:is(.cs-caption, .cs-section-note, .cs-local-note, .cs-lightbox-cap) strong { font-weight: 700; }
+.cs-grid[data-layout="logos"] figcaption b { font-size: 1em; }
+.cs-logo-row figcaption b { font-size: 1em; font-weight: 600; }
+:root .cs-credits dt { font-size: 1rem; font-weight: 500; color: var(--cs-ink); }
+:root .cs-credits dd { font-size: 1.0625rem; font-weight: 600; color: var(--cs-ink); }
+@media (min-width: 821px) {
+  :root .cs-credits dt { font-size: 1.125rem; }
+  :root .cs-credits dd { font-size: 1.25rem; }
+}
+
+/* ── Slow pan: a tall image moving inside a frame ──────────────────────
+   <button class="cs-pan" aria-pressed="false"><img …></button>
+   The image is as wide as the frame and travels from top to bottom in
+   20 s, then gently back up. Hover pauses it; a tap toggles a pause
+   (aria-pressed="true"). With reduced motion: still, the whole image shown. */
+.cs-pan {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  container-type: size;
+  border: clamp(.4rem, .8vw, .7rem) solid #fff;
+  outline: 1px solid var(--cs-line);
+  background: #fff;
+  cursor: pointer;
+}
+.cs-pan > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  animation: cs-pan 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes cs-pan {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100cqh - 100%)); }
+}
+.cs-pan[aria-pressed="true"] > img { animation-play-state: paused; }
+@media (hover: hover) {
+  .cs-pan:hover > img { animation-play-state: paused; }
+}
+.cs-pan:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
+/* Only the illustration on show moves. */
+:is(.cs-step, .cs-slide):not(.is-active) .cs-pan > img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-pan { aspect-ratio: auto; height: 100%; cursor: default; }
+  .cs-pan > img { position: static; width: 100%; height: 100%; object-fit: contain; animation: none; }
+}
+
+/* Phones: the arrow row (← round arrow →) is the last thing on screen,
+   under the caption and the tabs, so a caption always sits between the
+   work and the arrow. */
+@media (max-width: 820px) {
+  .cs-chrome { display: flex; flex-direction: column; }
+  .cs-chrome > .cs-controls { order: 10; margin-top: var(--space-3); }
+}
+
+/* ══ Scroll bar (built by case-study.js) ═══════════════════════════════
+   Thick, always visible, on the right edge: a rounded handle on a lighter
+   track, one small mark per section. Each project sets its colours
+   (--cs-bar-thumb, --cs-bar-track); the thin outline in the handle colour
+   keeps the track visible when the page takes another colour. */
+:root { --cs-bar-thumb: var(--cs-ink); --cs-bar-track: var(--cs-line); --cs-bar-top: 0px; }
+html.cs-has-bar { scrollbar-width: none; }
+html.cs-has-bar::-webkit-scrollbar { display: none; }
+.cs-bar {
+  position: fixed;
+  top: var(--cs-bar-top);
+  bottom: 0;
+  right: 0;
+  z-index: calc(var(--z-bar) + 3);
+  width: 34px;
+  padding: 12px 5px;
+}
+.cs-bar-track {
+  position: relative;
+  width: 24px;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--cs-bar-track);
+  box-shadow: inset 0 0 0 1px var(--cs-bar-thumb);
+  cursor: pointer;
+  touch-action: none;
+}
+.cs-bar-thumb {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 4px;
+  border-radius: 8px;
+  background: var(--cs-bar-thumb);
+  cursor: grab;
+  touch-action: none;
+}
+.cs-bar.is-dragging .cs-bar-thumb { cursor: grabbing; }
+/* On a page colour close to the handle's: the two colours swap (JS). */
+.cs-bar.is-flipped { --cs-bar-thumb-now: var(--cs-bar-track); --cs-bar-track-now: var(--cs-bar-thumb); }
+.cs-bar.is-flipped .cs-bar-thumb, .cs-bar.is-flipped .cs-bar-mark { background: var(--cs-bar-track); }
+.cs-bar.is-flipped .cs-bar-track { background: var(--cs-bar-thumb); box-shadow: inset 0 0 0 1px var(--cs-bar-track); }
+.cs-bar-mark {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--cs-bar-thumb);
+  opacity: .5;
+  pointer-events: none;
+}
+/* First screen: the handle moves gently down and back twice, with the
+   round arrow (translate: separate from the handle's position). */
+.cs-bar-hint .cs-bar-thumb { animation: cs-bar-hint 1.8s ease-in-out 2; }
+@keyframes cs-bar-hint { 0%, 100% { translate: 0 0; } 50% { translate: 0 18px; } }
+/* "scroll", written beside the handle on the first screen, letter by letter,
+   then moving with it; gone once the visitor scrolls. */
+.cs-bar-word {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  display: none;
+  padding: .1rem .55rem .2rem;
+  border: 1.5px solid var(--cs-bar-thumb);
+  border-radius: 999px;
+  background: var(--cs-bar-track);
+  color: var(--cs-bar-thumb);
+  font-family: var(--cs-f-hand);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%) rotate(-4deg);
+  pointer-events: none;
+}
+.cs-bar-hint .cs-bar-word { display: block; }
+.cs-bar-word > span { display: inline-block; opacity: 0; animation: cs-bar-letter .3s ease-out both; animation-delay: calc(.35s + var(--i) * .11s); }
+@keyframes cs-bar-letter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 820px) {
+  .cs-bar-word { display: none !important; }
+  /* Phones: slim, under the top bar, never in the way of a swipe or a button. */
+  .cs-bar { top: calc(var(--cs-bar-top) + var(--cs-bar-h)); width: 10px; padding: 6px 2px; pointer-events: none; }
+  .cs-bar-track { width: 6px; border-radius: 3px; box-shadow: none; }
+  .cs-bar-thumb { left: 0; right: 0; border-radius: 3px; }
+  .cs-bar-mark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-bar-hint .cs-bar-thumb { animation: none; }
+  .cs-bar-word > span { animation: none; opacity: 1; }   /* the word stays, still */
+}
+
+/* Section names: smaller and calmer, so the bar and the round arrow are
+   noticed first. Still clickable (full-height rows) and readable. */
+@media (min-width: 821px) {
+  :root .cs-index > a { font-size: .9375rem; padding-block: .34rem; color: var(--cs-soft); font-weight: 500; }
+  :root .cs-index > a[data-near] { font-size: 1.0625rem; color: var(--cs-soft); font-weight: 600; }
+  :root .cs-index > a[aria-current="true"] { font-size: clamp(1.4rem, 1.9vw, 1.75rem); color: var(--cs-ink); font-weight: 600; }
+}
+
+/* The language not in use: readable too (4.5:1, not the pale 3:1). */
+.cs-lang, .cs-lang button { color: var(--cs-soft); }
+.cs-lang button[aria-pressed="true"] { color: var(--cs-ink); }
+
+/* Text on a photo stays white (it wins over the small-text colour above). */
+:root .cs-local--over :is(.cs-caption, .cs-body, .cs-body p, .cs-local-note, .cs-caption b, a) { color: #fff; }
+/* Phones: a little more room around a handwritten note (its tilt never
+   touches the image or the text next to it). */
+@media (max-width: 820px) {
+  .cs-hand { margin-block: .8em 1em; }
+  /* A tilted note right under a picture: room for its corners. */
+  .cs-body > .cs-hand:first-child { margin-top: 1.3em; }
+}

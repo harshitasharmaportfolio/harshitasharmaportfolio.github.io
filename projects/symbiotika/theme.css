@@ -1,0 +1,27 @@
+/* ── Symbiotika theme ─────────────────────────────────────
+   Loaded after assets/css/case-study.css, on projects/symbiotika/ only.
+   Colours only: Symbiotika's navy on a plain white page. Fonts and sizes
+   are shared by every case study (assets/css/tokens.css). */
+
+.cs-symbiotika {
+  --cs-ink: #0f1231;
+  --cs-soft: #4a4c62;
+  --cs-mute: #96958e;   /* 3:1 on white */
+  --cs-line: #e1dbcf;
+  --cs-bg: #ffffff;
+  background: var(--cs-bg);
+}
+/* The layer behind the page (seen when overscrolling) is white too. */
+html:has(body.cs-symbiotika) { background: #ffffff; }
+
+/* The ink logo needs a little more height than a wordmark to read. */
+.cs-symbiotika .cs-logo { height: clamp(2.8rem, 4.6vw, 4.2rem); }
+
+/* Scroll bar colours (case-study.css). */
+.cs-symbiotika { --cs-bar-thumb: var(--cs-ink); --cs-bar-track: #e8e8ec; }
+
+/* Short phones (iPhone SE, 375 × 667): the idea step keeps its main text
+   but drops the handwritten note and the aside, so the ink photo has room. */
+@media (max-width: 820px) and (max-height: 700px) {
+  .cs-step[data-section="idea"] .cs-body > :is(.cs-hand, .cs-aside) { display: none; }
+}

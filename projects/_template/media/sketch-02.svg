@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+<rect width="1000" height="1250" fill="#f2ece2"/>
+<rect x="40" y="50" width="920" height="1150" fill="none" stroke="#4a443d" stroke-opacity=".35" stroke-dasharray="8 8"/>
+<text x="50%" y="50%" fill="#4a443d" font-family="Arial, Helvetica, sans-serif" font-size="71" text-anchor="middle" dominant-baseline="middle">Croquis 2 · 4:5</text>
+<text x="50%" y="724" fill="#4a443d" fill-opacity=".7" font-family="Arial, Helvetica, sans-serif" font-size="43" text-anchor="middle" dominant-baseline="middle">1000 × 1250</text>
+</svg>

@@ -1,0 +1,173 @@
+/* ── Homepage: project cards + project window ─────────────────────────────
+   Fonts are the site's own (Press Start 2P titles, Silkscreen labels,
+   Arial body on the homepage). */
+
+/* ── Project cards ───────────────────────────────────────────
+   Small tab cards: about 260px wide, a 160px picture, three per row,
+   centred (two per row on phones). One picture per card; logos sit whole
+   with room around them. On a laptop the title and all six cards fit on
+   one screen. They appear one by one with a small bounce (main.js adds
+   .is-in); on hover a card tilts a little and lifts, and a pixel sticker
+   peeks out from behind it. */
+
+.portfolio-home .project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 260px);
+  justify-content: center;
+  gap: 30px 34px;
+  margin-top: 1.6rem;
+}
+.portfolio-home .pc { position: relative; }
+.portfolio-home .pc-peek {
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: 18px;
+  width: 52px;
+  height: auto;
+  image-rendering: pixelated;
+  opacity: 0;
+  transform: translate(0, 0) rotate(0deg);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+  pointer-events: none;
+}
+.portfolio-home .pc:hover .pc-peek,
+.portfolio-home .pc:focus-within .pc-peek { opacity: 1; transform: translate(30px, -48px) rotate(14deg); }
+.portfolio-home .project-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  border: 1px solid var(--black);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
+}
+.portfolio-home .pc:hover .project-card { transform: translateY(-5px) rotate(-1.5deg); box-shadow: 4px 7px 0 var(--primary); }
+.portfolio-home .pc:nth-child(even):hover .project-card { transform: translateY(-5px) rotate(1.5deg); }
+.portfolio-home .project-card:focus-visible { outline: 3px solid var(--black); outline-offset: 5px; }
+.portfolio-home .project-card .card-label {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 11px 12px;
+  font-family: "Silkscreen", sans-serif;
+  font-size: .78rem;
+  line-height: 1.3;
+}
+.portfolio-home .project-card .card-label > span { display: inline; }
+.portfolio-home .project-card .card-img-wrap {
+  display: block;
+  height: 160px;
+  overflow: hidden;
+  border-block: 1px solid var(--black);
+  background: #fff;
+}
+.portfolio-home .project-card .card-img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Logos: whole, never cropped, with room around them. */
+.portfolio-home .project-card :is(.card-img--logo, .card-img--mango) img { object-fit: contain; padding: 8px 12px; }
+.portfolio-home .project-card .card-img--mango { background: #ffd23f; }
+.portfolio-home .project-card .card-img--mango img { padding: 26px; }
+.portfolio-home .project-card .card-meta {
+  display: block;
+  padding: 9px 12px 11px;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: #333;
+}
+.portfolio-home .project-card .card-meta b { display: block; font-size: .72rem; letter-spacing: .04em; color: #8c273d; font-weight: 700; }
+
+/* One by one, with a small bounce. */
+.portfolio-home .project-grid.is-waiting .pc { opacity: 0; transform: translateY(18px) scale(.96); }
+.portfolio-home .project-grid.is-in .pc { animation: pc-in .55s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes pc-in {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .portfolio-home .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .portfolio-home .project-card .card-img-wrap { height: 112px; }
+  .portfolio-home .project-card :is(.card-img--logo, .card-img--mango) img { padding: 6px 8px; }
+  .portfolio-home .project-card .card-label { padding: 9px 9px; font-size: .7rem; }
+  .portfolio-home .project-card .card-meta { padding: 7px 9px 9px; font-size: .8125rem; }
+  .portfolio-home .project-card .card-meta b { font-size: .66rem; }
+  .portfolio-home .pc-peek { width: 40px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home .project-grid .pc { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .portfolio-home .pc:hover .project-card { transform: none; }
+  .portfolio-home .pc:hover .pc-peek { transform: translate(30px, -48px) rotate(14deg); }
+}
+
+/* ── Project overlay window ─────────────────────────────── */
+
+.pw {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 4vw);
+  height: calc(100% - 4vh);
+  height: calc(100dvh - 4vh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #0d0d0d;
+  background: #fff;
+  color: #0d0d0d;
+  overflow: hidden;
+}
+.pw[open] { display: flex; flex-direction: column; }
+.pw::backdrop { background: rgba(13, 13, 13, .62); }
+.pw-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0 .5rem 0 1rem;
+  border-bottom: 1px solid #0d0d0d;
+  background: #fff;
+  font-family: "Silkscreen", sans-serif;
+  font-size: clamp(.65rem, .8vw, .78rem);
+}
+.pw-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw-open { color: #0d0d0d; text-underline-offset: 3px; white-space: nowrap; }
+.pw-close {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 40px;
+  padding: 0 .9rem;
+  border: 1px solid #0d0d0d;
+  background: #fff;
+  color: #0d0d0d;
+  font: inherit;
+  cursor: pointer;
+}
+.pw-close span { font: 400 1.25rem/1 Arial, Helvetica, sans-serif; }
+.pw-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #f7f2ea;
+}
+
+
+@media (max-width: 700px) {
+  .pw { width: 100%; height: 100%; height: 100dvh; border: 0; }
+  .pw-bar { padding-left: .75rem; }
+  .pw-open { display: none; }
+}
+
+/* Tablets (641–920 px): three 260 px cards don't fit; two per row. */
+@media (min-width: 641px) and (max-width: 920px) {
+  .portfolio-home .project-grid { grid-template-columns: repeat(2, 260px); }
+}

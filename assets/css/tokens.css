@@ -1,0 +1,168 @@
+/* ══ Design tokens · case studies ═════════════════════════════════════════
+   Load BEFORE case-study.css (and before a project's theme.css):
+     <link rel="stylesheet" href="../../assets/css/tokens.css" />
+     <link rel="stylesheet" href="../../assets/css/case-study.css" />
+     <link rel="stylesheet" href="theme.css" />          ← optional
+
+   A project theme changes the look by overriding tokens on its body class
+   (e.g. .cs-symbiotika { --cs-ink: …; }), never by editing the template.
+   Fonts and sizes are shared: themes change colours only. The homepage (styles.css) does not use this file yet.
+
+   ── Breakpoints ───────────────────────────────────────────────────────────
+   CSS variables can't be used inside @media, so the breakpoints live here as
+   documentation. Use exactly these values in every case-study file:
+
+     ≤ 600px    phone (small)      @media (max-width: 600px)
+     ≤ 820px    phone + tablet     @media (max-width: 820px)   ← main switch:
+                                   index becomes the top bar, text goes under
+                                   the work. Desktop-only rules use
+                                   @media (min-width: 821px).
+     ≥ 1200px   wide desktop       @media (min-width: 1200px)
+
+   Plus: (hover: hover) for hover styles, (prefers-reduced-motion: reduce).
+   ═════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Colour ──────────────────────────────────────────── */
+  --cs-bg: #f7f2ea;          /* warm paper page */
+  --cs-ink: #141210;         /* text, current section, borders that matter */
+  --cs-soft: #4a443d;        /* captions, secondary text */
+  --cs-mute: #908b83;        /* inactive index names, dots: 3:1 on --cs-bg (large-text guideline) */
+  --cs-line: #e2dacd;        /* dividers, empty media */
+  --cs-on-media: #fff;       /* text and lines on top of photos / video */
+  --cs-scrim: rgba(0, 0, 0, .55);        /* label background on video */
+  --cs-backdrop: rgba(10, 9, 8, .92);    /* lightbox backdrop */
+
+  /* ── Font: one family for every case study ───────────────
+     Bricolage Grotesque, hosted in assets/fonts/ (see @font-face below).
+     Fonts inside images and logos are not affected. A type specimen block
+     may still show a project's own brand font (--specimen-font). */
+  --cs-font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cs-f-ui: var(--cs-font);      /* index, tabs, buttons */
+  --cs-f-label: var(--cs-font);   /* small labels, meta */
+  --cs-f-text: var(--cs-font);    /* story text */
+  --cs-w-title: 600;              /* page and section titles, index */
+  --cs-w-ui: 600;                 /* tabs, caption titles, labels */
+  --cs-w-text: 400;               /* body text */
+
+  /* ── Type scale: four roles, the same on every project ──
+     Desktop sizes are fluid; phones (≤ 820px) get one fixed set below.
+       title    page title, current section name, big figures, next project
+       heading  section titles, lead sentences, pull lines, quotes, lists
+       body     text beside the work, credits, lightbox captions
+       small    labels, meta line, tabs, buttons, counters
+     Image captions have their own fixed size: --fs-caption (14 px). */
+  --fs-title: clamp(2.4rem, 4.4vw, 4rem);        /* 38–64 px */
+  --fs-heading: clamp(1.5rem, 2.4vw, 2.2rem);    /* 24–35 px */
+  --fs-body: clamp(1rem, 1.1vw, 1.125rem);       /* 16–18 px */
+  --fs-small: .875rem;                           /* 14 px: the smallest text on every screen */
+
+  /* Older names used in case-study.css, now mapped onto the four roles. */
+  --fs-2xs: var(--fs-small);
+  --fs-xs: var(--fs-small);
+  --fs-sm: var(--fs-small);
+  --fs-md: var(--fs-small);
+  --fs-credit: var(--fs-small);
+  --fs-button: var(--fs-small);
+  --fs-caption: 1rem;                  /* captions, credits, logo names: 16 px on every screen */
+  --fs-base: var(--fs-body);
+  --fs-lg: var(--fs-heading);
+  --fs-xl: var(--fs-heading);
+  --fs-list: var(--fs-heading);
+  --fs-2xl: var(--fs-title);
+  --fs-display: var(--fs-title);
+  --fs-phone-meta: var(--fs-small);
+  --fs-phone-label: var(--fs-small);
+  --fs-phone-body: var(--fs-body);
+  --fs-phone-index: var(--fs-body);
+  --fs-phone-index-on: var(--fs-body);
+  --fs-phone-list: var(--fs-heading);
+  --fs-phone-quote: var(--fs-heading);
+  --fs-phone-lead: var(--fs-heading);
+
+  /* ── Spacing scale ───────────────────────────────────── */
+  --space-1: .25rem;
+  --space-2: .4rem;
+  --space-3: .6rem;
+  --space-4: .8rem;
+  --space-5: 1rem;
+  --space-6: 1.2rem;
+  --space-7: 1.5rem;
+  --space-8: 2.5rem;
+
+  /* Fluid layout spacing. */
+  --cs-pad: clamp(1rem, 4vw, 3.5rem);               /* page gutter */
+  --space-columns: clamp(1.5rem, 4vw, 4rem);        /* pane ↔ index */
+  --space-split: clamp(1.25rem, 3vw, 3rem);         /* work ↔ text */
+  --space-head-top: clamp(1.1rem, 3vh, 2rem);       /* above the header */
+  --space-head-gap: clamp(.7rem, 2vh, 1.2rem);      /* back link ↔ logo */
+  --space-stage: clamp(.8rem, 2.5vh, 1.6rem);       /* around the work */
+  --space-stack: clamp(.8rem, 2vh, 1.25rem);        /* work ↔ text, stacked */
+  --space-chrome-bottom: clamp(.9rem, 2.5vh, 1.5rem);
+  --space-tabs: clamp(1rem, 2.4vw, 2.2rem);         /* between tabs */
+
+  /* ── Sizes ───────────────────────────────────────────── */
+  --cs-bar-h: 0px;            /* phone index bar (46px on phones) */
+  --cs-hit: 44px;             /* minimum touch target */
+  --cs-lang-w: 6.2rem;        /* FR / EN toggle in the phone top bar */
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --cs-fade: .4s;                          /* steps and slides */
+  --cs-shift: 28px;                        /* how far they travel (18px on phones) */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-hover: .18s;                       /* buttons, arrows */
+  --dur-tab: .2s;
+  --dur-controls: .25s;
+  --dur-swap: .3s;                         /* captions and tab bars */
+  --dur-index: .35s;                       /* index name growing */
+
+  /* ── Layers ──────────────────────────────────────────── */
+  --z-back: 0;       /* decoration behind everything */
+  --z-content: 1;    /* the story */
+  --z-bar: 10;       /* phone index bar */
+  /* Dialogs (lightbox, overlays) use the browser's top layer: no z-index. */
+}
+
+@media (max-width: 820px) {
+  :root {
+    --cs-bar-h: 46px;
+    --cs-shift: 18px;
+    /* One set of phone sizes for every project. */
+    --fs-title: 2.25rem;     /* 36 px */
+    --fs-heading: 1.4rem;    /* 22 px */
+    --fs-body: 1rem;         /* 16 px */
+    --fs-small: .875rem;     /* 14 px */
+  }
+}
+
+/* ── Bricolage Grotesque (variable: weight 200–800, optical size 12–96) ──
+   SIL Open Font License: assets/fonts/bricolage-grotesque-ofl.txt.
+   Arrows (→ ↗) are not in these files and come from the system font. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ── Caveat (handwriting, weight 600 only) ──────────────────────────────
+   Only for the short personal notes (.cs-hand). Subset: basic Latin and the
+   French accented letters. SIL Open Font License: assets/fonts/caveat-ofl.txt. */
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --cs-f-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive; }

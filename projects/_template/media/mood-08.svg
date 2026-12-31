@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+<rect width="800" height="1000" fill="#dcd6c8"/>
+<rect x="32" y="40" width="736" height="920" fill="none" stroke="#4a443d" stroke-opacity=".35" stroke-dasharray="8 8"/>
+<text x="50%" y="50%" fill="#4a443d" font-family="Arial, Helvetica, sans-serif" font-size="57" text-anchor="middle" dominant-baseline="middle">Moodboard 4:5</text>
+<text x="50%" y="580" fill="#4a443d" fill-opacity=".7" font-family="Arial, Helvetica, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">800 × 1000</text>
+</svg>

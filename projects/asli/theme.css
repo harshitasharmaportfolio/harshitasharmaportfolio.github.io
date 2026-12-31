@@ -1,0 +1,372 @@
+/* ── Asli theme ───────────────────────────────────────────
+   Loaded after assets/css/case-study.css, on projects/asli/ only.
+   Colours from the brand palette: Kora (#FBF3E4) page, Mitti (#4A2717) text,
+   Jamun (#4E3AAE) and Nimbu (#E6FFBB) for a few full-colour screens
+   (data-tone="jamun | nimbu", set by case-study.js on <html>), and the four
+   logo colourways (data-tone="way-…").
+   Lime is never used as a text colour on the cream (1.02:1).
+   Contrast: text ≥ 7.5:1 · captions (--cs-soft) ≥ 6:1 · inactive index ≥ 3:1.
+   The brand fonts (Rozha One, Martel, Courier Prime) appear only in the
+   Typography section and in the account name of the Instagram concept;
+   everything else uses the shared site font. */
+
+.cs-asli {
+  --cs-bg: #fbf3e4;
+  --cs-ink: #4a2717;
+  --cs-soft: #735647;
+  --cs-mute: #9f897a;
+  --cs-line: #e2d6c7;
+  --asli-accent: #4e3aae;      /* Jamun: 7.5:1 on Kora */
+  background: var(--cs-bg);
+}
+html[data-tone="jamun"] .cs-asli {
+  --cs-bg: #4e3aae;
+  --cs-ink: #fbf3e4;           /* 7.5:1 */
+  --cs-soft: #e3dadd;
+  --cs-mute: #a394c8;
+  --cs-line: #6654b6;
+  --asli-accent: #e6ffbb;      /* Nimbu on Jamun: 7.6:1 */
+}
+html[data-tone="nimbu"] .cs-asli {
+  --cs-bg: #e6ffbb;
+  --cs-ink: #4a2717;           /* 12.2:1 */
+  --cs-soft: #6f5a3e;
+  --cs-mute: #958f66;
+  --cs-line: #d0e1a4;
+  --asli-accent: #4e3aae;      /* 7.6:1 */
+}
+/* The four colourways of the logo (Logo section), the exact pairs of the
+   colorways board: logo, text and buttons in the first colour, page in the
+   second. Mitti on Kora is the page itself (no tone).
+     Jamun on Nimbu 7.6:1 · Nimbu on Mitti 12.2:1 · Nimbu on Jamun 7.6:1
+     captions ≥ 5.4:1 · inactive index ≥ 3:1. */
+html[data-tone="way-nimbu"] .cs-asli {
+  --cs-bg: #e6ffbb;
+  --cs-ink: #4e3aae;
+  --cs-soft: #6558b0;
+  --cs-mute: #8b89b3;
+  --cs-line: #d4e7b9;
+  --asli-accent: #4e3aae;
+}
+html[data-tone="way-mitti"] .cs-asli {
+  --cs-bg: #4a2717;
+  --cs-ink: #e6ffbb;
+  --cs-soft: #bfc992;
+  --cs-mute: #908861;
+  --cs-line: #5d412b;
+  --asli-accent: #e6ffbb;
+}
+html[data-tone="way-jamun"] .cs-asli {
+  --cs-bg: #4e3aae;
+  --cs-ink: #e6ffbb;
+  --cs-soft: #cfe1b9;
+  --cs-mute: #9a9cb4;
+  --cs-line: #6052b0;
+  --asli-accent: #e6ffbb;
+}
+/* The reference boards (Research) sit on white. */
+html[data-tone="white"] .cs-asli {
+  --cs-bg: #ffffff;
+  --cs-ink: #4a2717;           /* 14:1 */
+  --cs-soft: #735647;
+  --cs-mute: #9f897a;
+  --cs-line: #ece3d8;
+  --asli-accent: #4e3aae;
+}
+html:has(body.cs-asli) { background: #fbf3e4; transition: background-color var(--cs-fade) ease; }
+html:is([data-tone="jamun"], [data-tone="way-jamun"]):has(body.cs-asli) { background: #4e3aae; }
+html:is([data-tone="nimbu"], [data-tone="way-nimbu"]):has(body.cs-asli) { background: #e6ffbb; }
+html[data-tone="way-mitti"]:has(body.cs-asli) { background: #4a2717; }
+html[data-tone="white"]:has(body.cs-asli) { background: #ffffff; }
+
+/* The colourways: one card of colorways.svg each, framed inside its rounded
+   edge, as large as the stage. The page takes the card's colour around it. */
+.asli-way {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 381 / 623;
+}
+@media (min-width: 821px) {
+  .cs-asli .asli-ways { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+
+/* ── The border: a thin band along the top edge of the page ──
+   border-band.svg is border.svg framed on one repeat of the frieze, so it
+   tiles without a seam. Its own strip: the header, the phone bar and the
+   work start below it. */
+.cs-asli { --asli-band: 34px; }
+.cs-asli::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: calc(var(--z-bar) + 2);
+  height: var(--asli-band);
+  background: url("media/decor/border-band.svg") left top / auto 100% repeat-x;
+  pointer-events: none;
+}
+.cs-asli .cs-pane { padding-top: calc(var(--cs-bar-h) + var(--asli-band)); }
+.cs-asli .cs-index { top: var(--asli-band); height: calc(100svh - var(--asli-band)); }
+
+@media (max-width: 820px) {
+  .cs-asli { --asli-band: 22px; }
+  .cs-asli .cs-index, .cs-asli .cs-lang { top: var(--asli-band); }
+  .cs-asli .cs-index { height: var(--cs-bar-h); }
+
+  /* Colours: all four swatches in view (two by two), no sideways strip. */
+  .cs-asli .cs-swatches {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-columns: auto;
+    flex: none;
+    overflow: visible;
+    gap: var(--space-3);
+  }
+  .cs-asli .cs-swatch { grid-row: auto; display: flex; flex-direction: column; }
+  .cs-asli .cs-swatch-chip { min-height: 3.4rem; padding: var(--space-2); }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  /* Couleurs: four swatches with their names, HEX and RGB on a 375 × 667 screen. */
+  .cs-asli .cs-palette { gap: var(--space-2); }
+  .cs-asli .cs-swatches { gap: var(--space-2) var(--space-3); }
+  .cs-asli .cs-swatch-chip { min-height: 2.5rem; }
+}
+/* Names, HEX and RGB: 16px, always whole (no contrast table: the room
+   goes to larger swatches). */
+.cs-asli :is(.cs-swatch-name, .cs-swatch-data dt, .cs-swatch-data dd, .cs-copy) { font-size: 1rem; line-height: 1.35; }
+.cs-asli .cs-swatch-data dd { overflow-wrap: normal; white-space: nowrap; }
+.cs-asli .cs-swatch-data dt { color: var(--cs-ink); }
+
+/* Accents: the current section, the step number, the pull lines. */
+.cs-asli .cs-index > a[aria-current="true"],
+.cs-asli .cs-label b,
+.cs-asli .cs-pull { color: var(--asli-accent); }
+
+
+.cs-asli .asli-hamsa { margin-top: var(--space-5); }
+
+/* Campaign and illustration: the work gets most of the room; the words sit
+   beside it in a narrow column. */
+@media (min-width: 821px) {
+  .cs-asli .asli-campaign { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+  .cs-asli .asli-illus { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
+}
+.asli-line {
+  font-family: var(--cs-f-ui);
+  font-weight: var(--cs-w-title);
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  margin-bottom: var(--space-6);
+}
+/* One phrase per line on desktop, never broken inside a phrase. */
+.asli-line span { display: block; white-space: nowrap; }
+@media (max-width: 820px) {
+  .asli-line { font-size: var(--fs-heading); margin-bottom: var(--space-3); }
+  .asli-line span { display: inline; }
+}
+
+/* Colour caption: two small dots for the illustration tints. */
+.asli-tints { display: inline-flex; gap: .3em; margin-right: .5em; vertical-align: -.1em; }
+.asli-tints i { width: .9em; height: .9em; border-radius: 50%; background: var(--c); outline: 1px solid rgba(0, 0, 0, .12); }
+
+/* ── Typography: the three brand fonts, hosted in assets/fonts/ ──
+   SIL Open Font License: assets/fonts/rozha-one-ofl.txt, martel-ofl.txt,
+   courier-prime-ofl.txt. Latin + Devanagari subsets (Courier: Latin). */
+@font-face { font-family: "Rozha One"; src: url("../../assets/fonts/rozha-one-latin.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Rozha One"; src: url("../../assets/fonts/rozha-one-devanagari.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09; }
+@font-face { font-family: "Martel"; src: url("../../assets/fonts/martel-latin.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Martel"; src: url("../../assets/fonts/martel-devanagari.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09; }
+@font-face { font-family: "Courier Prime"; src: url("../../assets/fonts/courier-prime-latin.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.asli-f-rozha { font-family: "Rozha One", Georgia, serif; font-weight: 400; }
+.asli-f-martel { font-family: "Martel", Georgia, serif; font-weight: 400; }
+.asli-f-courier { font-family: "Courier Prime", "Courier New", monospace; font-weight: 400; }
+
+.asli-type {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.asli-type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto);
+  grid-template-rows: auto auto;
+  column-gap: var(--space-split);
+  align-content: center;
+  border-top: 1px solid var(--cs-line);
+  padding-top: var(--space-3);
+}
+.asli-type-sample { grid-row: 1 / 3; align-self: center; font-size: clamp(1.8rem, 3.6vw, 3.6rem); line-height: 1.3; overflow-wrap: anywhere; }
+.asli-f-courier.asli-type-sample { font-size: clamp(1rem, 1.6vw, 1.5rem); }
+.asli-type-name { font-size: var(--fs-heading); line-height: 1.2; }
+.asli-type-role { font-size: var(--fs-small); color: var(--cs-soft); }
+@media (max-width: 820px) {
+  .asli-type-row { grid-template-columns: minmax(0, 1fr); }
+  .asli-type-sample { grid-row: auto; font-size: 1.7rem; }
+  .asli-f-courier.asli-type-sample { font-size: .95rem; }
+  .asli-type-name { font-size: var(--fs-body); }
+}
+
+/* The build list keeps room for all three parts from the first step (the
+   parts still to come are invisible), so the bird above never moves or
+   resizes on phones, where the text sits under the drawing. */
+.cs-build-list li.is-later { visibility: hidden; }
+
+/* ── Instagram: the account concept ─────────────────────────
+   A small profile header (the bird, "asli", the label), then the nine posts
+   as a 3 × 3 grid of 4:5 tiles, as big as the room allows (container units:
+   the grid never stretches a post and never spills out of the stage).
+   Hover or keyboard focus: the post grows above its neighbours, from its
+   own corner or edge so it stays inside the grid, and shows its credit.
+   A click or tap opens it large with the credit (the site's lightbox). */
+.asli-ig {
+  --ig-head: 3.4rem;
+  --ig-gap: 4px;
+  height: 100%;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.asli-ig-head {
+  flex: none;
+  height: var(--ig-head);
+  width: min(100cqw, (100cqh - var(--ig-head)) * 12 / 15);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.asli-ig-avatar {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: .3rem;
+  border-radius: 50%;
+  background: #fbf3e4;
+  box-shadow: 0 0 0 1px var(--cs-line);
+  object-fit: contain;
+}
+.asli-ig-head p { display: flex; flex-direction: column; line-height: 1.15; }
+.asli-ig-name { font-family: "Rozha One", Georgia, serif; font-size: 1.35rem; color: var(--cs-ink); }
+.asli-ig-label { font-family: var(--cs-f-label); font-size: var(--fs-small); color: var(--cs-soft); }
+.cs-grid.asli-ig-grid {
+  flex: none;
+  width: min(100cqw, (100cqh - var(--ig-head)) * 12 / 15);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--ig-gap);
+  overflow: visible;
+}
+.asli-ig-grid .cs-grid-item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  transform-origin: center;
+  transition: transform var(--dur-index) var(--ease-out), box-shadow var(--dur-index) ease;
+}
+.asli-ig-grid .cs-zoom { height: 100%; background: var(--cs-line); }
+.asli-ig-grid .cs-zoom img { object-fit: cover; }
+/* The edge posts grow inwards, so nothing leaves the grid. */
+.asli-ig-grid .cs-grid-item:nth-child(3n + 1) { transform-origin: left; }
+.asli-ig-grid .cs-grid-item:nth-child(3n) { transform-origin: right; }
+.asli-ig-grid .cs-grid-item:nth-child(-n + 3) { transform-origin: top; }
+.asli-ig-grid .cs-grid-item:nth-child(n + 7) { transform-origin: bottom; }
+.asli-ig-grid .cs-grid-item:nth-child(1) { transform-origin: top left; }
+.asli-ig-grid .cs-grid-item:nth-child(3) { transform-origin: top right; }
+.asli-ig-grid .cs-grid-item:nth-child(7) { transform-origin: bottom left; }
+.asli-ig-grid .cs-grid-item:nth-child(9) { transform-origin: bottom right; }
+.asli-ig-grid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1.6em .7em .55em;
+  background: linear-gradient(to top, rgba(20, 10, 4, .78), rgba(20, 10, 4, 0));
+  color: #fbf3e4;
+  font-size: .62rem;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) ease, visibility 0s linear var(--dur-hover);
+}
+.asli-ig-grid .cs-grid-item:is(:hover, :has(.cs-zoom:focus-visible)) {
+  z-index: 2;
+  transform: scale(1.55);
+  box-shadow: 0 .6rem 1.6rem rgba(40, 20, 8, .28);
+}
+.asli-ig-grid .cs-grid-item:is(:hover, :has(.cs-zoom:focus-visible)) figcaption {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.asli-ig-grid .cs-zoom:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: -2px; }
+/* Phones: no hover; a tap opens the post large with its credit. */
+@media (hover: none) {
+  .asli-ig-grid .cs-grid-item:hover { transform: none; box-shadow: none; }
+  .asli-ig-grid .cs-grid-item:hover figcaption { opacity: 0; visibility: hidden; }
+}
+@media (min-width: 821px) {
+  .cs-asli .asli-insta { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .asli-ig { --ig-head: 2.8rem; --ig-gap: 3px; }
+  .asli-ig-avatar { width: 2.1rem; height: 2.1rem; padding: .25rem; }
+  .asli-ig-name { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asli-ig-grid .cs-grid-item, .asli-ig-grid figcaption { transition: none; }
+}
+
+/* ── Parts of the illustration beside three sections ───────────────────
+   Croquis: the bird · Typographie: the flowers · Crédits: the moon branch.
+   In their own colours (drawn for the plum ground, they read on Kora too),
+   in the free top corner of the column of section names, never over the
+   names or buttons. Hidden on phones. */
+.asli-decor-wrap {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+.asli-decor {
+  position: absolute;
+  top: calc(var(--asli-band) + clamp(.75rem, 2.5vh, 1.5rem));
+  right: 0;
+  width: clamp(5rem, 7.5vw, 7.5rem);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+html[data-decor] .asli-decor { opacity: 1; }
+html[data-decor="bird"] .asli-decor { background-image: url("media/decor/part-bird.svg"); transform: rotate(-6deg); }
+html[data-decor="flowers"] .asli-decor { background-image: url("media/decor/part-flowers.svg"); }
+html[data-decor="branch"] .asli-decor { background-image: url("media/decor/part-branch.svg"); }
+@media (max-width: 820px) {
+  .asli-decor-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asli-decor { transition: none; }
+}
+
+/* Scroll bar colours (case-study.css). */
+.cs-asli { --cs-bar-thumb: #4e3aae; --cs-bar-track: #e6ffbb; --cs-bar-top: var(--asli-band); }

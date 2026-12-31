@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#d9c7b8"/>
+<rect x="77" y="43" width="1766" height="994" fill="none" stroke="#4a443d" stroke-opacity=".35" stroke-dasharray="8 8"/>
+<text x="50%" y="50%" fill="#4a443d" font-family="Arial, Helvetica, sans-serif" font-size="77" text-anchor="middle" dominant-baseline="middle">Application plein cadre 16:9</text>
+<text x="50%" y="648" fill="#4a443d" fill-opacity=".7" font-family="Arial, Helvetica, sans-serif" font-size="46" text-anchor="middle" dominant-baseline="middle">1920 × 1080</text>
+</svg>

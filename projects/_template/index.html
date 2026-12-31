@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!--
+      ══ PROJECT TEMPLATE ═══════════════════════════════════════════════════
+      A demo case study that shows EVERY block you can use, with placeholder
+      content. Step-by-step guide: _docs/NEW-PROJECT.md.
+
+      In plain words:
+      · Each <section class="cs-section"> is one chapter of the story. Its
+        title (<h2>) is the name in the list on the right.
+      · Each <div class="cs-step"> inside it is one screen: scrolling moves
+        from one screen to the next.
+      · Several "cs-slide" in one screen = images you flip through with the
+        arrows or the tabs under the work.
+      · You never write the words here: they live in text.js (French and
+        English). The data-i18n="…" labels tell the page which words go where.
+      · Comments like "── 04 RESEARCH ──" mark each block: delete the ones
+        you don't need, copy the ones you need twice.
+      · TODO boxes are only for you: visitors never see them (open the page
+        with ?drafts at the end of the address to see them). This template
+        always shows them because it is the demo.
+      · data-visible="drafts" on a section hides the whole section from
+        visitors until you remove it (e.g. while a client confirms content).
+
+      Not a real project: hidden from search engines, linked from nowhere.
+    -->
+    <script>document.documentElement.className += ' js';</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title data-i18n="tpl.meta.title">Modèle de projet | Harshita Sharma</title>
+    <meta name="description" content="Modèle d’étude de cas : tous les blocs disponibles." data-i18n-attr="content:tpl.meta.description" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <!-- Link previews (LinkedIn, messages…). In a real project: replace "_template"
+         with the project folder name in the 3 addresses below, and put a 1.91:1
+         image (e.g. 1200 × 630) in media/og.jpg. They read the French text. -->
+    <link rel="canonical" href="https://harshitasharmaportfolio.github.io/projects/_template/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Harshita Sharma" />
+    <meta property="og:title" content="Nom du projet | Harshita Sharma" data-i18n-attr="content:tpl.meta.ogTitle" />
+    <meta property="og:description" content="Modèle d’étude de cas : tous les blocs disponibles." data-i18n-attr="content:tpl.meta.description" />
+    <meta property="og:url" content="https://harshitasharmaportfolio.github.io/projects/_template/" />
+    <meta property="og:image" content="https://harshitasharmaportfolio.github.io/projects/_template/media/og.jpg" />
+    <meta property="og:image:alt" content="Ce que montre l’image d’aperçu" data-i18n-attr="content:tpl.meta.ogImageAlt" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://harshitasharmaportfolio.github.io/projects/_template/media/og.jpg" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/css/tokens.css?v=6228d1411c19" />
+    <link rel="stylesheet" href="../../assets/css/case-study.css?v=c022ca683ad5" />
+    <!-- Optional: <link rel="stylesheet" href="theme.css" /> to override tokens for this project only. -->
+  </head>
+  <body class="cs-template" data-show-todos>
+
+    <div class="cs-story">
+      <div class="cs-pane">
+
+        <!-- ── HEADER: logo (or title), role · dates · place, disciplines ── -->
+        <header class="cs-head">
+          <a class="cs-back" href="../../index.html#work" data-i18n="ui.backHome">← Harshita Sharma</a>
+          <h1 class="cs-title"><img class="cs-logo" src="media/logo.svg" alt="Marque" width="600" height="200" data-i18n-attr="alt:tpl.head.logoAlt" /></h1>
+          <p class="cs-meta"><span data-i18n="tpl.head.role">Rôle</span><br /><span class="cs-meta-when" data-i18n="tpl.head.when">Mois – mois année · Ville</span><br /><span data-i18n="tpl.head.disciplines">Identité · Direction artistique · Édition</span></p>
+          <!-- SERIES BADGE (optional): links a project to the series it came from. -->
+          <a class="cs-series" href="../gulaal/index.html"><span data-i18n="tpl.head.series">Né du Logo Challenge</span> <span aria-hidden="true">→</span></a>
+        </header>
+
+        <main class="cs-stage">
+
+          <!-- ── 01 CONTEXT · image + text side by side (.cs-split) ───────── -->
+          <section class="cs-section" id="contexte" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.context.title">Contexte</h2>
+            <div class="cs-step">
+              <div class="cs-split">
+                <div class="cs-media"><img src="media/hero-4x5.svg" alt="Image principale du projet" data-i18n-attr="alt:tpl.context.alt" loading="lazy" decoding="async" /></div>
+                <div class="cs-body">
+                  <p data-i18n="tpl.context.text">Une ou deux phrases : qui est le client, ce qu’il fait, et pour qui.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 02 CHALLENGE · one large sentence (.cs-lead) ─────────────── -->
+          <section class="cs-section" id="enjeux" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.challenge.title">Enjeux</h2>
+            <div class="cs-step">
+              <p class="cs-lead" data-i18n="tpl.challenge.text">Le problème à résoudre, en une phrase claire.</p>
+            </div>
+          </section>
+
+          <!-- ── 03 CREATIVE ANGLE · key visual + the idea in one line (.cs-pull) -->
+          <section class="cs-section" id="parti-pris" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.angle.title">Parti pris</h2>
+            <div class="cs-step">
+              <div class="cs-split">
+                <div class="cs-media"><img src="media/idea-4x5.svg" alt="Visuel clé du parti pris" data-i18n-attr="alt:tpl.angle.alt" loading="lazy" decoding="async" /></div>
+                <div class="cs-body">
+                  <p data-i18n="tpl.angle.text">D’où vient l’idée, et pourquoi elle répond à l’enjeu.</p>
+                  <p class="cs-pull" data-i18n="tpl.angle.pull">L’idée, en une ligne.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 04 RESEARCH · grids in slides with tabs ──────────────────────
+               .cs-grid data-layout = "2" | "3" | "2x2" | "wall" (moodboard).
+               In a wall, data-span="wide" | "tall" | "wide tall" on an item.
+               data-fit="contain" shows whole images (sketches, contact sheets)
+               instead of cropping. Every .cs-zoom opens the lightbox.
+               A tile that became its own project gets an .cs-developed link. -->
+          <section class="cs-section" id="recherche" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.research.title">Recherche</h2>
+            <div class="cs-step">
+              <div class="cs-slides">
+                <div class="cs-slide" data-tab="recherche-moodboard" data-tab-label="Moodboard" data-i18n-attr="data-tab-label:tpl.research.tabMood">
+                  <div class="cs-grid" data-layout="wall">
+                    <figure class="cs-grid-item" data-span="wide tall"><button class="cs-zoom" type="button"><img src="media/mood-01.svg" alt="Moodboard, image 1" data-i18n-attr="alt:tpl.research.mood1" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item" data-span="tall"><button class="cs-zoom" type="button"><img src="media/mood-02.svg" alt="Moodboard, image 2" data-i18n-attr="alt:tpl.research.mood2" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/mood-03.svg" alt="Moodboard, image 3" data-i18n-attr="alt:tpl.research.mood3" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/mood-04.svg" alt="Moodboard, image 4" data-i18n-attr="alt:tpl.research.mood4" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item" data-span="wide"><button class="cs-zoom" type="button"><img src="media/mood-05.svg" alt="Moodboard, image 5" data-i18n-attr="alt:tpl.research.mood5" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/mood-06.svg" alt="Moodboard, image 6" data-i18n-attr="alt:tpl.research.mood6" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/mood-07.svg" alt="Moodboard, image 7" data-i18n-attr="alt:tpl.research.mood7" loading="lazy" decoding="async" /></button></figure>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.research.capMood">Moodboard : les images qui ont fixé le ton. Toucher une image pour l’agrandir.</p>
+                </div>
+                <div class="cs-slide" data-tab="recherche-pistes" data-tab-label="Pistes" data-i18n-attr="data-tab-label:tpl.research.tabLeads">
+                  <div class="cs-grid" data-layout="2x2">
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/research-01.svg" alt="Piste 1" data-i18n-attr="alt:tpl.research.lead1" loading="lazy" decoding="async" /></button><figcaption data-i18n="tpl.research.lead1">Piste 1</figcaption></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/research-02.svg" alt="Piste 2" data-i18n-attr="alt:tpl.research.lead2" loading="lazy" decoding="async" /></button><figcaption data-i18n="tpl.research.lead2">Piste 2</figcaption></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/research-03.svg" alt="Piste 3" data-i18n-attr="alt:tpl.research.lead3" loading="lazy" decoding="async" /></button><figcaption data-i18n="tpl.research.lead3">Piste 3</figcaption></figure>
+                    <!-- A tile that grew into a full case study. -->
+                    <figure class="cs-grid-item">
+                      <button class="cs-zoom" type="button"><img src="media/research-04.svg" alt="Piste 4" data-i18n-attr="alt:tpl.research.lead4" loading="lazy" decoding="async" /></button>
+                      <a class="cs-developed" href="../symbiotika/index.html"><span data-i18n="ui.developed">Devenu un projet complet</span> <span aria-hidden="true">→</span></a>
+                    </figure>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.research.capLeads">Quatre pistes explorées ; la quatrième est devenue un projet à part entière.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 05 PROCESS · 3-up grid, before/after (slider and side by side),
+               and a TODO placeholder for content still missing ─────────────── -->
+          <section class="cs-section" id="process" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.process.title">Process</h2>
+            <!-- SECTION NOTE: one line shown under the caption on every screen of this section. -->
+            <p class="cs-section-note" data-i18n="tpl.process.note">Une note qui vaut pour toute la section (outils, conditions…).</p>
+            <div class="cs-step">
+              <div class="cs-slides">
+                <div class="cs-slide" data-tab="process-croquis" data-tab-label="Croquis" data-i18n-attr="data-tab-label:tpl.process.tabSketch">
+                  <div class="cs-grid" data-layout="3" data-fit="contain">
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/sketch-01.svg" alt="Croquis 1" data-i18n-attr="alt:tpl.process.sketch1" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/sketch-02.svg" alt="Croquis 2" data-i18n-attr="alt:tpl.process.sketch2" loading="lazy" decoding="async" /></button></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/sketch-03.svg" alt="Croquis 3" data-i18n-attr="alt:tpl.process.sketch3" loading="lazy" decoding="async" /></button></figure>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.process.capSketch">Premiers croquis, à la main.</p>
+                </div>
+                <!-- Before / after with a drag slider (keyboard: focus it, then ← →). -->
+                <div class="cs-slide" data-tab="process-iterations" data-tab-label="Itérations" data-i18n-attr="data-tab-label:tpl.process.tabIter">
+                  <div class="cs-compare" data-mode="slider">
+                    <figure class="cs-compare-before"><img src="media/before.svg" alt="Version initiale" data-i18n-attr="alt:tpl.process.beforeAlt" loading="lazy" decoding="async" /><figcaption data-i18n="ui.before">Avant</figcaption></figure>
+                    <figure class="cs-compare-after"><img src="media/after.svg" alt="Version finale" data-i18n-attr="alt:tpl.process.afterAlt" loading="lazy" decoding="async" /><figcaption data-i18n="ui.after">Après</figcaption></figure>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.process.capIter">Ce qui a changé entre la première et la dernière version, et pourquoi.</p>
+                </div>
+                <!-- Same images side by side (stacked on phones). -->
+                <div class="cs-slide" data-tab="process-cote" data-tab-label="Côte à côte" data-i18n-attr="data-tab-label:tpl.process.tabSide">
+                  <div class="cs-compare" data-mode="side">
+                    <figure class="cs-compare-before"><img src="media/before.svg" alt="Version initiale" data-i18n-attr="alt:tpl.process.beforeAlt" loading="lazy" decoding="async" /><figcaption data-i18n="ui.before">Avant</figcaption></figure>
+                    <figure class="cs-compare-after"><img src="media/after.svg" alt="Version finale" data-i18n-attr="alt:tpl.process.afterAlt" loading="lazy" decoding="async" /><figcaption data-i18n="ui.after">Après</figcaption></figure>
+                  </div>
+                </div>
+                <!-- Placeholder: say exactly what is missing. -->
+                <!-- APPROVAL FLOW: numbered steps with arrows (stacked on phones). Write the real steps only. -->
+                <div class="cs-slide" data-tab="process-validations" data-tab-label="Validations" data-i18n-attr="data-tab-label:tpl.process.tabFlow">
+                  <ol class="cs-flow">
+                    <li><b>01</b><span data-i18n="tpl.process.flow1">Brief du client</span></li>
+                    <li><b>02</b><span data-i18n="tpl.process.flow2">Proposition</span></li>
+                    <li><b>03</b><span data-i18n="tpl.process.flow3">Validation</span></li>
+                  </ol>
+                  <p class="cs-caption" data-i18n="tpl.process.capFlow">Comment le travail avançait, étape par étape.</p>
+                </div>
+                <div class="cs-slide" data-tab="process-planche" data-tab-label="Planche contact" data-i18n-attr="data-tab-label:tpl.process.tabSheet">
+                  <div class="cs-todo" data-i18n="tpl.process.todo">Photo de process : planche contact de la séance</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 06 LOGO SYSTEM · one slide per part, with tabs ──────────────
+               .cs-logo-stage: the logo; add .cs-logo-construction (same size
+               image, transparent) to get a "show construction" toggle.
+               .cs-logo-clear: clear space (style="--clear: 12%").
+               .cs-logo-row: variants / minimum sizes / don'ts, one tile each;
+               style="--bg: #…" sets a tile background. -->
+          <section class="cs-section" id="logo" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.logo.title">Logo</h2>
+            <div class="cs-step">
+              <div class="cs-slides">
+                <div class="cs-slide" data-tab="logo-principal" data-tab-label="Logo" data-i18n-attr="data-tab-label:tpl.logo.tabMain">
+                  <div class="cs-logo-stage">
+                    <img src="media/logo.svg" alt="Logo principal" data-i18n-attr="alt:tpl.logo.mainAlt" />
+                    <img class="cs-logo-construction" src="media/logo-construction.svg" alt="" />
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.logo.capMain">Le logo principal. Afficher la construction pour voir la grille.</p>
+                </div>
+                <div class="cs-slide" data-tab="logo-zone" data-tab-label="Zone de protection" data-i18n-attr="data-tab-label:tpl.logo.tabClear">
+                  <div class="cs-logo-stage">
+                    <div class="cs-logo-clear" style="--clear: 12%"><img src="media/logo.svg" alt="Logo avec sa zone de protection" data-i18n-attr="alt:tpl.logo.clearAlt" /></div>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.logo.capClear">Zone de protection : la hauteur du cercle intérieur tout autour.</p>
+                </div>
+                <div class="cs-slide" data-tab="logo-variantes" data-tab-label="Variantes" data-i18n-attr="data-tab-label:tpl.logo.tabVariants">
+                  <div class="cs-logo-row">
+                    <figure><div class="cs-logo-tile"><img src="media/logo.svg" alt="Logo sur fond clair" data-i18n-attr="alt:tpl.logo.v1Alt" /></div><figcaption><b data-i18n="tpl.logo.v1">Principale</b><span data-i18n="tpl.logo.v1Use">Fond clair</span></figcaption></figure>
+                    <figure><div class="cs-logo-tile" style="--bg: #141210"><img src="media/logo-white.svg" alt="Logo blanc sur fond sombre" data-i18n-attr="alt:tpl.logo.v2Alt" /></div><figcaption><b data-i18n="tpl.logo.v2">Négative</b><span data-i18n="tpl.logo.v2Use">Fond sombre</span></figcaption></figure>
+                    <figure><div class="cs-logo-tile" style="--bg: #c76b5a"><img src="media/logo-white.svg" alt="Logo blanc sur fond couleur" data-i18n-attr="alt:tpl.logo.v3Alt" /></div><figcaption><b data-i18n="tpl.logo.v3">Couleur</b><span data-i18n="tpl.logo.v3Use">Réseaux sociaux</span></figcaption></figure>
+                  </div>
+                </div>
+                <div class="cs-slide" data-tab="logo-taille" data-tab-label="Taille minimale" data-i18n-attr="data-tab-label:tpl.logo.tabMin">
+                  <div class="cs-logo-row cs-logo-min">
+                    <figure><div class="cs-logo-tile"><img src="media/logo.svg" alt="Logo à 120 pixels" data-i18n-attr="alt:tpl.logo.min1Alt" style="--w: 120px" /></div><figcaption><b data-i18n="tpl.logo.min1">Écran</b><span data-i18n="tpl.logo.min1Size">120 px minimum</span></figcaption></figure>
+                    <figure><div class="cs-logo-tile"><img src="media/logo.svg" alt="Logo à 25 millimètres" data-i18n-attr="alt:tpl.logo.min2Alt" style="--w: 95px" /></div><figcaption><b data-i18n="tpl.logo.min2">Impression</b><span data-i18n="tpl.logo.min2Size">25 mm minimum</span></figcaption></figure>
+                  </div>
+                </div>
+                <div class="cs-slide" data-tab="logo-eviter" data-tab-label="À éviter" data-i18n-attr="data-tab-label:tpl.logo.tabDonts">
+                  <div class="cs-logo-row cs-logo-dont">
+                    <figure><div class="cs-logo-tile"><img src="media/logo.svg" alt="Logo déformé" data-i18n-attr="alt:tpl.logo.d1Alt" style="transform: scaleX(1.4)" /></div><figcaption data-i18n="tpl.logo.d1">Ne pas déformer</figcaption></figure>
+                    <figure><div class="cs-logo-tile"><img src="media/logo.svg" alt="Logo pivoté" data-i18n-attr="alt:tpl.logo.d2Alt" style="transform: rotate(-12deg)" /></div><figcaption data-i18n="tpl.logo.d2">Ne pas pivoter</figcaption></figure>
+                    <figure><div class="cs-logo-tile" style="--bg: #b8b1a7"><img src="media/logo.svg" alt="Logo sur un fond peu contrasté" data-i18n-attr="alt:tpl.logo.d3Alt" style="opacity: .35" /></div><figcaption data-i18n="tpl.logo.d3">Pas de fond peu contrasté</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 07 COLOURS · swatches, proportions, contrast ─────────────────
+               data-hex is required; RGB is worked out; CMYK and Pantone only
+               show if you fill them in. data-proportion = shares in swatch
+               order. data-pairs = "text/background" by swatch number.
+               These colours are EXAMPLES, not a real palette. -->
+          <section class="cs-section" id="couleurs" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.colour.title">Couleurs</h2>
+            <div class="cs-step">
+              <div class="cs-palette" data-proportion="60 25 10 5" data-pairs="2/1 1/2 1/3 4/1">
+                <div class="cs-swatches">
+                  <div class="cs-swatch" data-hex="#F4EEE4" data-cmyk="3 4 9 0" data-pantone="TODO"><span class="cs-swatch-name" data-i18n="tpl.colour.c1">Papier</span></div>
+                  <div class="cs-swatch" data-hex="#1E1B18" data-cmyk="0 10 20 88"><span class="cs-swatch-name" data-i18n="tpl.colour.c2">Encre</span></div>
+                  <div class="cs-swatch" data-hex="#C76B5A"><span class="cs-swatch-name" data-i18n="tpl.colour.c3">Terre cuite</span></div>
+                  <div class="cs-swatch" data-hex="#8FA39A"><span class="cs-swatch-name" data-i18n="tpl.colour.c4">Sauge</span></div>
+                </div>
+              </div>
+              <p class="cs-caption" data-i18n="tpl.colour.cap">Pourquoi ces couleurs : d’où elles viennent et ce qu’elles disent de la marque.</p>
+            </div>
+          </section>
+
+          <!-- ── 08 TYPOGRAPHY · specimen (mini tabs on phones) ───────────────
+               --specimen-font: a project's own brand font may be shown here (host it in
+               assets/fonts/ and declare it in theme.css); default is the site font. -->
+          <section class="cs-section" id="typographie" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.type.title">Typographie</h2>
+            <div class="cs-step">
+              <div class="cs-specimen cs-parts" style="--specimen-font: var(--cs-font)">
+                <div class="cs-part cs-specimen-hero" data-part-label="Spécimen" data-i18n-attr="data-part-label:tpl.type.tabHero">
+                  <p class="cs-specimen-name">Bricolage Grotesque · Regular</p>
+                  <p class="cs-specimen-word" data-i18n="tpl.type.word">Rencontre</p>
+                  <p class="cs-specimen-why" data-i18n="tpl.type.why">Pourquoi cette police : ce qu’elle apporte au ton de la marque.</p>
+                </div>
+                <div class="cs-part cs-specimen-glyphs" data-part-label="Alphabet" data-i18n-attr="data-part-label:tpl.type.tabGlyphs">
+                  <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />àâçéèêëîïôùûü 0123456789 « » ! ? &amp;</p>
+                </div>
+                <div class="cs-part cs-specimen-scale" data-part-label="Hiérarchie" data-i18n-attr="data-part-label:tpl.type.tabScale">
+                  <p class="lvl-1"><small data-i18n="tpl.type.l1">Titre</small><span data-i18n="tpl.type.l1Sample">Titre principal</span></p>
+                  <p class="lvl-2"><small data-i18n="tpl.type.l2">Sous-titre</small><span data-i18n="tpl.type.l2Sample">Un sous-titre plus discret</span></p>
+                  <p class="lvl-3"><small data-i18n="tpl.type.l3">Texte courant</small><span data-i18n="tpl.type.l3Sample">Le texte courant se lit sans effort, à une taille confortable.</span></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 09 APPLICATIONS · full-bleed image, then a 2-up grid ──────── -->
+          <section class="cs-section" id="applications" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.apps.title">Applications</h2>
+            <div class="cs-step">
+              <div class="cs-slides">
+                <figure class="cs-slide" data-tab="applications-plein" data-tab-label="Plein cadre" data-i18n-attr="data-tab-label:tpl.apps.tabBleed">
+                  <div class="cs-bleed"><img src="media/bleed-16x9.svg" alt="Application en plein cadre" data-i18n-attr="alt:tpl.apps.bleedAlt" loading="lazy" decoding="async" /></div>
+                  <p class="cs-caption" data-i18n="tpl.apps.capBleed">Une image pleine largeur pour un moment fort.</p>
+                </figure>
+                <!-- VIDEO (Vimeo): click to play, with sound. Paste the embed link in data-src
+                     (Vimeo → Share → Embed → the src address; for an unlisted video it ends in ?h=…)
+                     and set data-ratio to the video's shape (16/9, 9/16, 4/5). While data-src is
+                     empty, visitors don't see this slide at all. -->
+                <div class="cs-slide" data-tab="applications-video" data-tab-label="Vidéo" data-i18n-attr="data-tab-label:tpl.apps.tabVideo">
+                  <div class="cs-media cs-media--video">
+                    <div class="cs-video cs-vimeo" data-play="click" data-ratio="16/9" data-src="" data-title="Vidéo du projet" data-i18n-attr="data-title:tpl.apps.videoTitle">
+                      <div class="cs-todo" data-i18n="tpl.apps.videoTodo">Lien Vimeo de la vidéo</div>
+                    </div>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.apps.capVideo">Ce que montre la vidéo, en une phrase.</p>
+                </div>
+                <div class="cs-slide" data-tab="applications-duo" data-tab-label="Supports" data-i18n-attr="data-tab-label:tpl.apps.tabDuo">
+                  <div class="cs-grid" data-layout="2">
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/app-01.svg" alt="Application 1 : affiche" data-i18n-attr="alt:tpl.apps.a1Alt" loading="lazy" decoding="async" /></button><figcaption data-i18n="tpl.apps.a1">Affiche</figcaption></figure>
+                    <figure class="cs-grid-item"><button class="cs-zoom" type="button"><img src="media/app-02.svg" alt="Application 2 : publication" data-i18n-attr="alt:tpl.apps.a2Alt" loading="lazy" decoding="async" /></button><figcaption data-i18n="tpl.apps.a2">Publication</figcaption></figure>
+                  </div>
+                  <p class="cs-caption" data-i18n="tpl.apps.capDuo">La marque sur ses supports réels.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 10 RESULTS · 2 to 4 figures + optional quote ────────────────
+               Never invent figures: keep the TODO until you have the real one. -->
+          <section class="cs-section" id="resultats" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.results.title">Résultats</h2>
+            <div class="cs-step">
+              <div class="cs-results">
+                <div class="cs-stats">
+                  <div class="cs-stat"><p class="cs-stat-value"><span class="cs-todo-inline" data-i18n="ui.figure">chiffre</span></p><p class="cs-stat-label" data-i18n="tpl.results.s1">Ce que mesure ce chiffre</p></div>
+                  <div class="cs-stat"><p class="cs-stat-value"><span class="cs-todo-inline" data-i18n="ui.figure">chiffre</span></p><p class="cs-stat-label" data-i18n="tpl.results.s2">Ce que mesure ce chiffre</p></div>
+                </div>
+                <figure class="cs-quote">
+                  <blockquote data-i18n="tpl.results.quote">« Une citation réelle du client, si vous en avez une. »</blockquote>
+                  <figcaption data-i18n="tpl.results.quoteBy">Nom, fonction, organisation</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── 11 CREDITS · role, team, tools, duration, year ─────────────── -->
+          <section class="cs-section" id="credits" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.credits.title">Crédits</h2>
+            <div class="cs-step">
+              <dl class="cs-credits">
+                <div><dt data-i18n="ui.role">Mon rôle</dt><dd data-i18n="tpl.credits.role">Direction artistique, identité</dd></div>
+                <div class="cs-wide"><dt data-i18n="ui.team">Équipe</dt><dd>
+                  <ul class="cs-team">
+                    <li><span class="cs-team-name"><span class="cs-todo-inline" data-i18n="ui.name">nom</span></span> <span class="cs-team-role" data-i18n="tpl.credits.t1">Photographie</span></li>
+                    <li><span class="cs-team-name"><span class="cs-todo-inline" data-i18n="ui.name">nom</span></span> <span class="cs-team-role" data-i18n="tpl.credits.t2">Stratégie</span></li>
+                  </ul>
+                </dd></div>
+                <div><dt data-i18n="ui.tools">Outils</dt><dd data-i18n="tpl.credits.tools">Illustrator, InDesign, Photoshop</dd></div>
+                <div><dt data-i18n="ui.duration">Durée</dt><dd data-i18n="tpl.credits.duration">Six semaines</dd></div>
+                <div><dt data-i18n="ui.year">Année</dt><dd>2026</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <!-- ── 12 LOOKING BACK · short list ──────────────────────────────── -->
+          <section class="cs-section" id="regard" data-label>
+            <h2 class="cs-section-title" data-i18n="tpl.back.title">Avec le recul</h2>
+            <div class="cs-step">
+              <ul class="cs-list">
+                <li data-i18n="tpl.back.l1">Ce que j’ai appris.</li>
+                <li data-i18n="tpl.back.l2">Ce que je referais autrement.</li>
+              </ul>
+            </div>
+          </section>
+        </main>
+
+        <!-- Controls under the work; caption area and tab bars are filled by case-study.js -->
+        <div class="cs-chrome">
+          <div class="cs-controls is-off">
+            <button class="cs-arrow" type="button" data-dir="prev" aria-label="Précédent" data-i18n-attr="aria-label:ui.prev">←</button>
+            <div class="cs-dots"></div>
+            <span class="cs-count" aria-live="polite"></span>
+            <button class="cs-arrow" type="button" data-dir="next" aria-label="Suivant" data-i18n-attr="aria-label:ui.next">→</button>
+          </div>
+          <div class="cs-captions cs-swap"></div>
+          <div class="cs-tabbars cs-swap"></div>
+        </div>
+      </div>
+
+      <div class="cs-triggers"></div>
+      <nav class="cs-index" aria-label="Sections" data-i18n-attr="aria-label:ui.sections"></nav>
+    </div>
+
+    <!-- ── NEXT PROJECT · large link at the end, plus "all work" ───────────
+         data-project = the project's key on the homepage (home-windows.js),
+         so inside the homepage window it switches project in place. -->
+    <footer class="cs-foot">
+      <a class="cs-next" href="../gulaal/index.html" data-project="gulaal">
+        <span class="cs-next-label" data-i18n="ui.nextProject">Projet suivant</span>
+        <span class="cs-next-name">Gulaal <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="cs-back-all" href="../../index.html#work" data-i18n="ui.backToWork">← Tous les projets</a>
+    </footer>
+
+    <script src="text.js?v=6e71f78b09eb"></script>
+    <script src="../../assets/js/i18n.js?v=a56b60cb2e95"></script>
+    <script src="../../assets/js/case-study.js?v=49ab869ed2ed"></script>
+  </body>
+</html>

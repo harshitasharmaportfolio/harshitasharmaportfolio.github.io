@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200">
+<circle cx="100" cy="100" r="70" fill="none" stroke="#141210" stroke-width="18"/>
+<circle cx="100" cy="100" r="22" fill="#141210"/>
+<text x="200" y="128" fill="#141210" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" letter-spacing="-2">Marque</text>
+</svg>

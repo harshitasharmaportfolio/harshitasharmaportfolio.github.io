@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<rect width="1500" height="1000" fill="#cfd5cc"/>
+<rect x="60" y="40" width="1380" height="920" fill="none" stroke="#4a443d" stroke-opacity=".35" stroke-dasharray="8 8"/>
+<text x="50%" y="50%" fill="#4a443d" font-family="Arial, Helvetica, sans-serif" font-size="71" text-anchor="middle" dominant-baseline="middle">Après · 3:2</text>
+<text x="50%" y="599" fill="#4a443d" fill-opacity=".7" font-family="Arial, Helvetica, sans-serif" font-size="43" text-anchor="middle" dominant-baseline="middle">1500 × 1000</text>
+</svg>
